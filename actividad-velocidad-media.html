@@ -1,0 +1,1724 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f6b78">
+  <title>Actividad Interactiva: Introducción a la Ecuación de Velocidad Media y Simulador Cinético</title>
+  <style>
+    :root {
+      --primary: #0f6b78;
+      --deep: #0b434b;
+      --accent: #f2b84b;
+      --ink: #153746;
+      --muted: #45616c;
+      --paper: #f4f8f9;
+      --surface: #fff;
+      --line: #d4e3e7;
+      --teal-soft: #e7f5f4;
+      --success: #176144;
+      --success-bg: #edf8f0;
+      --error: #9a362c;
+      --error-bg: #fdf0ee;
+      --reactant: #be4d36;
+      --product: #007b87;
+      --marker: #9a6516;
+      --shadow: 0 4px 18px rgba(16, 58, 71, .055);
+      --anchor-offset: 94px;
+      --gutter: 1.5rem;
+      --safe-gutter: max(var(--gutter), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+      --math: "Cambria Math", Cambria, Georgia, "Times New Roman", serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { overflow-x: hidden; scroll-padding-top: var(--anchor-offset); }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1rem/1.55 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-text-size-adjust: 100%;
+    }
+    main, nav, section, article, fieldset, .card { min-width: 0; }
+    main { padding-bottom: 3.5rem; }
+    a { color: var(--primary); }
+    button, select, input { font: inherit; }
+    button, select, input, a { touch-action: manipulation; }
+    button, select, label[for] { cursor: pointer; }
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+    h1, h2, h3, h4, p, figure { margin: 0; }
+    h1, h2, h3, h4 { line-height: 1.15; }
+    sub, sup { line-height: 0; }
+    h2 { font-size: clamp(1.45rem, 1rem + 1.2vw, 2.05rem); letter-spacing: -.027em; }
+    h3 { font-size: 1.12rem; letter-spacing: -.012em; }
+    .wrap {
+      width: min(calc(100% - var(--gutter) - var(--gutter)), 1240px);
+      width: min(calc(100% - var(--safe-gutter) - var(--safe-gutter)), 1240px);
+      margin-inline: auto;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: .5rem;
+      left: .5rem;
+      z-index: 6;
+      transform: translateY(-150%);
+      padding: .75rem 1rem;
+      border-radius: .5rem;
+      background: var(--deep);
+      color: white;
+    }
+    .skip-link:focus { transform: translateY(0); }
+    .top-bar {
+      position: -webkit-sticky;
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      padding-top: env(safe-area-inset-top, 0px);
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+      box-shadow: 0 2px 12px rgba(16, 58, 71, .035);
+    }
+    .top-bar-inner {
+      min-height: 72px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .brand { display: flex; align-items: center; gap: .68rem; min-width: 0; }
+    .brand-icon { flex: 0 0 40px; width: 40px; height: 40px; }
+    .brand-name { display: block; color: var(--deep); font-weight: 780; font-size: .88rem; letter-spacing: .055em; }
+    .brand-area { display: block; color: var(--muted); font-size: .8rem; }
+    .top-nav { display: flex; gap: .25rem; }
+    .top-nav a {
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: .5rem .9rem;
+      border-radius: .55rem;
+      color: var(--muted);
+      font-size: .87rem;
+      font-weight: 680;
+      text-decoration: none;
+    }
+    .top-nav a[aria-current] { color: var(--deep); background: var(--teal-soft); }
+    .menu-return {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      margin-top: .8rem;
+      padding: .45rem .8rem;
+      border: 1px solid var(--line);
+      border-radius: .6rem;
+      background: var(--surface);
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .menu-return:hover { background: var(--teal-soft); }
+    .menu-return + .hero { margin-top: .85rem; }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 1.15rem;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+    .hero {
+      margin-top: 1.8rem;
+      overflow: hidden;
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(260px, 1fr);
+      align-items: stretch;
+      border-color: #bcd8dd;
+      background: linear-gradient(115deg, #f8fdfd 4%, #e5f4f3 100%);
+    }
+    .hero-copy { padding: clamp(1.35rem, 3.5vw, 3rem); align-self: center; }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: .52rem;
+      margin-bottom: .75rem;
+      color: var(--primary);
+      font-size: .75rem;
+      font-weight: 780;
+      letter-spacing: .115em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 1.35rem;
+      height: .19rem;
+      border-radius: 1rem;
+      background: #d89a25;
+    }
+    .hero h1 { font-size: clamp(1.95rem, 1.15rem + 3.35vw, 3.62rem); letter-spacing: -.052em; line-height: 1.04; }
+    .hero h1 span { color: var(--primary); }
+    .byline { margin-top: 1.2rem; color: var(--muted); font-size: .92rem; }
+    .byline strong { color: var(--ink); }
+    .hero-visual {
+      display: grid;
+      place-items: center;
+      position: relative;
+      min-height: 100%;
+      background: radial-gradient(ellipse at 64% 43%, #14646d 0%, var(--deep) 72%);
+    }
+    .hero-visual svg { display: block; width: 100%; max-width: 500px; max-height: 292px; }
+    .notice {
+      display: flex;
+      gap: .82rem;
+      align-items: flex-start;
+      margin-top: 1.05rem;
+      padding: .95rem 1.15rem;
+      border: 1px solid #ead296;
+      border-radius: .8rem;
+      background: #fffaeb;
+      color: #634812;
+    }
+    .notice svg { flex: 0 0 28px; width: 28px; height: 28px; color: #835412; }
+    .notice strong { display: block; margin-bottom: .1rem; }
+    .notice p { font-size: .92rem; }
+    .section { margin-top: clamp(2.25rem, 5vw, 4rem); }
+    .section-head { display: grid; gap: .5rem; margin-bottom: 1rem; }
+    .section-head p { max-width: 69ch; color: var(--muted); }
+
+    .theory { padding: clamp(1rem, 2.7vw, 2rem); }
+    .theory > p:first-of-type { margin-top: .68rem; }
+    .reaction {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: .18em .65em;
+      margin: 1.12rem 0 0;
+      padding: .9rem .76rem;
+      border-radius: .8rem;
+      background: var(--deep);
+      color: #fff;
+      font-size: clamp(1.12rem, .88rem + 1.1vw, 1.62rem);
+      font-weight: 740;
+      text-align: center;
+      line-height: 1.45;
+    }
+    .reaction-side { white-space: nowrap; }
+    .reaction-arrow { color: var(--accent); }
+    .math { font-family: var(--math); }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: stretch;
+      vertical-align: middle;
+      text-align: center;
+      line-height: 1.05;
+      white-space: nowrap;
+    }
+    .frac-top { padding: .12em .27em .19em; border-bottom: 1px solid currentColor; }
+    .frac-bottom { padding: .19em .27em .12em; }
+    .equation, .equation-term {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+    }
+    .equation {
+      gap: .75rem .68rem;
+      margin: clamp(1.2rem, 3vw, 2.1rem) 0;
+      font-size: clamp(1.14rem, .83rem + 1.12vw, 1.65rem);
+    }
+    .equation-term { flex-wrap: nowrap; gap: .26em; white-space: nowrap; }
+    .variables {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: .75rem;
+    }
+    .variable {
+      padding: .95rem;
+      border: 1px solid var(--line);
+      border-radius: .8rem;
+      background: #fafdfe;
+    }
+    .variable h3 { margin-bottom: .35rem; color: var(--primary); font-size: 1rem; font-weight: 760; }
+    .variable p { font-size: .94rem; }
+    .sign-note {
+      margin-top: 1rem;
+      padding: .8rem .95rem;
+      border-left: 3px solid var(--accent);
+      border-radius: .25rem .65rem .65rem .25rem;
+      background: #f7fafb;
+      color: var(--muted);
+      font-size: .93rem;
+    }
+    .sign-note strong { color: var(--ink); }
+    .no-wrap { white-space: nowrap; }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: .3rem;
+      padding: .55rem;
+      border-bottom: 1px solid var(--line);
+      border-radius: 1.15rem 1.15rem 0 0;
+      background: #f5f9fa;
+    }
+    .tab {
+      min-height: 46px;
+      padding: .45rem .35rem;
+      border: 1px solid transparent;
+      border-radius: .7rem;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      text-align: center;
+    }
+    .tab[aria-selected="true"] { border-color: #a4ccd1; background: var(--teal-soft); color: var(--deep); }
+    .tab-check { margin-left: .2em; color: var(--success); }
+    .exercise { padding: clamp(.9rem, 2.5vw, 1.75rem); }
+    .exercise .reaction { margin: 0 0 1.2rem; }
+    .builder-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: .55rem .8rem;
+      margin-bottom: .78rem;
+    }
+    .divisor-key { display: flex; flex-wrap: wrap; align-items: center; gap: .38rem .55rem; color: var(--muted); font-size: .83rem; }
+    .divisor-key .frac { padding: .2em .29em; border-radius: .35rem; background: #edf5f6; color: var(--deep); font-size: .95rem; }
+    .species-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 238px), 1fr));
+      gap: .75rem;
+    }
+    .species {
+      padding: .8rem;
+      border: 1px solid var(--line);
+      border-radius: .78rem;
+      background: #f8fbfc;
+    }
+    .species h4 { margin-bottom: .4rem; font-size: 1.02rem; }
+    .builder {
+      display: grid;
+      grid-template-columns: max-content minmax(0, .82fr) minmax(0, 1fr) max-content;
+      align-items: end;
+      gap: .36rem;
+    }
+    .builder-fixed {
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.08rem;
+      white-space: nowrap;
+    }
+    .picker { position: relative; display: grid; min-width: 0; gap: .22rem; }
+    .picker-title { color: var(--muted); font-size: .72rem; font-weight: 710; }
+    .picker-face {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .12rem;
+      min-height: 50px;
+      padding: .26rem .35rem;
+      border: 1px solid #a5bdc6;
+      border-radius: .52rem;
+      background: var(--surface);
+      color: var(--deep);
+      font-size: 1rem;
+    }
+    .picker-value { margin-inline: auto; font-weight: 650; }
+    .picker-face svg { flex: 0 0 10px; width: 10px; height: 8px; color: var(--primary); }
+    .picker select {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 50px;
+      opacity: 0;
+      font-size: 16px;
+    }
+    .picker:focus-within .picker-face { outline: 2px solid var(--primary); outline-offset: 1px; }
+    .picker[data-state="good"] .picker-face { border-color: #65a98c; background: var(--success-bg); }
+    .picker[data-state="bad"] .picker-face { border-color: #cc776b; background: var(--error-bg); }
+    .species-feedback, .choice-feedback { margin-top: .5rem; font-size: .84rem; line-height: 1.38; }
+    [data-state="good"] > .species-feedback, [data-state="good"].choice-feedback { color: var(--success); }
+    [data-state="bad"] > .species-feedback, [data-state="bad"].choice-feedback { color: var(--error); }
+    .rearrangement {
+      margin: 1.17rem 0 0;
+      padding: 1rem 0 0;
+      border: 0;
+      border-top: 1px solid var(--line);
+    }
+    .rearrangement legend { float: left; width: 100%; margin-bottom: .32rem; padding: 0; font-size: 1.06rem; font-weight: 735; }
+    .rearrangement p { clear: both; color: var(--muted); }
+    .choices {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr));
+      gap: .55rem;
+      margin-top: .75rem;
+    }
+    .option { position: relative; display: block; min-width: 0; cursor: pointer; touch-action: manipulation; }
+    .option input { position: absolute; left: .6rem; top: 50%; opacity: 0; }
+    .option-face {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .6rem;
+      min-height: 61px;
+      padding: .48rem .4rem;
+      border: 1px solid #b7cbd2;
+      border-radius: .67rem;
+      background: #fcfefe;
+    }
+    .option-face::before {
+      content: "";
+      width: 16px;
+      height: 16px;
+      border: 2px solid #72929c;
+      border-radius: 50%;
+      flex: 0 0 16px;
+    }
+    .option input:focus-visible + .option-face { outline: 2px solid var(--primary); outline-offset: 2px; }
+    .option input:checked + .option-face { border-color: var(--primary); background: var(--teal-soft); }
+    .option input:checked + .option-face::before { border-color: var(--primary); background: var(--primary); box-shadow: inset 0 0 0 3px #fff; }
+    .rearrangement[data-state="good"] input:checked + .option-face { border-color: #65a98c; background: var(--success-bg); }
+    .rearrangement[data-state="bad"] input:checked + .option-face { border-color: #cc776b; background: var(--error-bg); }
+    .form-action { display: flex; flex-wrap: wrap; gap: .65rem .9rem; align-items: center; margin-top: 1rem; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .4rem;
+      min-height: 46px;
+      padding: .58rem .95rem;
+      border: 1px solid var(--primary);
+      border-radius: .64rem;
+      background: var(--primary);
+      color: #fff;
+      text-align: center;
+      font-weight: 720;
+      line-height: 1.25;
+      text-decoration: none;
+    }
+    .button-secondary { border-color: #9abcc4; background: #fff; color: var(--primary); }
+    .form-summary { flex: 1 1 14rem; }
+    .feedback[data-state] {
+      padding: .62rem .72rem;
+      border: 1px solid;
+      border-radius: .6rem;
+      font-size: .88rem;
+    }
+    .feedback[data-state="good"] { border-color: #a5d2b9; background: var(--success-bg); color: var(--success); }
+    .feedback[data-state="bad"] { border-color: #e0b1aa; background: var(--error-bg); color: var(--error); }
+
+    .sim-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(255px, 292px);
+      grid-template-areas: "plot controls" "units controls" "note note";
+      grid-template-rows: 1fr auto auto;
+      gap: 1rem 1.1rem;
+      padding: clamp(.95rem, 2.6vw, 1.6rem);
+    }
+    .plot { grid-area: plot; min-width: 0; }
+    .plot h3 { margin-bottom: .55rem; }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .27rem .9rem;
+      margin: 0 0 .7rem;
+      padding: 0;
+      color: var(--muted);
+      list-style: none;
+      font-size: .83rem;
+    }
+    .legend li { display: flex; align-items: center; gap: .4rem; }
+    .swatch { display: inline-block; width: 1.15rem; border-top: 3px solid var(--product); }
+    .swatch-reactant { border-color: var(--reactant); border-top-style: dashed; }
+    .swatch-marker { border-color: var(--marker); border-top-style: dotted; }
+    .plot-shell {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: .78rem;
+      background: linear-gradient(180deg, #f9fcfc, #fff);
+    }
+    .plot-svg { display: block; width: 100%; height: clamp(285px, 31vw, 391px); }
+    .plot-svg text { font-family: inherit; font-weight: 650; fill: var(--muted); font-size: 13px; }
+    .plot-svg path, .plot-svg line, .plot-svg circle { vector-effect: non-scaling-stroke; }
+    .grid-lines { fill: none; stroke: #dce8eb; stroke-width: 1; }
+    .axes { fill: none; stroke: #8ba3ac; stroke-width: 1.3; }
+    .plot-curve { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .plot-reactant { stroke: var(--reactant); stroke-dasharray: 7 4; }
+    .plot-product { stroke: var(--product); }
+    .plot-marker { stroke: var(--marker); stroke-width: 1.5; stroke-dasharray: 3 4; }
+    .marker-point { fill: #fff; stroke-width: 2; }
+    .marker-r { stroke: var(--reactant); }
+    .marker-p { stroke: var(--product); }
+    .unit-visor {
+      grid-area: units;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: stretch;
+      overflow: hidden;
+      border: 1px solid #cbe0e4;
+      border-radius: .64rem;
+      background: #edf7f7;
+    }
+    .unit { display: grid; gap: .1rem; align-content: center; padding: .57rem .45rem; text-align: center; }
+    .unit + .unit { border-left: 1px solid #cbe0e4; }
+    .unit span { color: var(--muted); font-size: .76rem; }
+    .unit strong { color: var(--deep); font-size: clamp(.72rem, .57rem + .6vw, 1rem); white-space: nowrap; }
+    .controls {
+      grid-area: controls;
+      padding: .95rem;
+      border: 1px solid var(--line);
+      border-radius: .8rem;
+      background: #f5fafb;
+    }
+    .controls h3 { color: var(--deep); }
+    .factor { display: grid; margin: .9rem 0 0; padding: 0; border: 0; }
+    .factor legend { padding: 0; margin-bottom: .34rem; color: var(--ink); font-size: .89rem; font-weight: 720; }
+    .segments { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .28rem; }
+    .segment, .switch {
+      min-height: 49px;
+      padding: .4rem .18rem;
+      border: 1px solid #b0c5ce;
+      border-radius: .56rem;
+      background: #fff;
+      color: var(--deep);
+      font-size: .84rem;
+      font-weight: 690;
+      line-height: 1.15;
+    }
+    .segment small { display: block; margin-top: .15rem; font-size: .76rem; font-weight: 550; }
+    .segment[aria-pressed="true"], .switch[aria-checked="true"] {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: white;
+    }
+    .switch { display: flex; justify-content: space-between; align-items: center; gap: .5rem; width: 100%; padding-inline: .69rem; text-align: left; }
+    .switch-track { position: relative; flex: 0 0 33px; width: 33px; height: 19px; border-radius: 1rem; background: #cbdce0; }
+    .switch-track::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 1px 3px #123a4640;
+      transition: transform .18s ease;
+    }
+    .switch[aria-checked="true"] .switch-track { background: var(--accent); }
+    .switch[aria-checked="true"] .switch-track::after { transform: translateX(14px); }
+    .model-note {
+      grid-area: note;
+      padding-top: .74rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .86rem;
+    }
+
+    .missions-heading { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: .75rem; }
+    .missions-heading .section-head { margin-bottom: 0; }
+    .back-to-plot { min-height: 44px; display: inline-flex; align-items: center; gap: .38rem; font-size: .9rem; font-weight: 720; text-underline-offset: .18em; }
+    .back-to-plot svg { width: 16px; height: 16px; }
+    .progress-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .35rem .8rem;
+      margin: .8rem 0 1rem;
+      font-size: .84rem;
+      font-weight: 680;
+      color: var(--muted);
+    }
+    progress {
+      width: clamp(100px, 20vw, 195px);
+      height: 8px;
+      border: 0;
+      border-radius: .9rem;
+      background: #dae8eb;
+      color: var(--primary);
+      accent-color: var(--primary);
+      overflow: hidden;
+    }
+    progress::-webkit-progress-bar { background: #dae8eb; }
+    progress::-webkit-progress-value { background: var(--primary); border-radius: .9rem; }
+    progress::-moz-progress-bar { background: var(--primary); border-radius: .9rem; }
+    .missions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; }
+    .mission {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: .65rem;
+      padding: clamp(.9rem, 2vw, 1.35rem);
+      border-top: 3px solid var(--accent);
+    }
+    .mission[data-completed="true"] { border-color: #9dcab3; border-top-color: var(--success); }
+    .mission-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .33rem .55rem; width: 100%; }
+    .mission-status { border-radius: 1rem; background: var(--success-bg); padding: .15rem .48rem; color: var(--success); font-size: .75rem; font-weight: 750; }
+    .mission-goal { line-height: 1.46; }
+    .mission-context { color: var(--muted); font-size: .87rem; }
+    .mission-action { display: grid; gap: .65rem; justify-items: start; margin-top: auto; width: 100%; }
+    .storage-notice { margin-top: .8rem; color: var(--muted); font-size: .86rem; }
+    .quiz-card { padding: clamp(.9rem, 2.5vw, 1.75rem); }
+    .quiz-card fieldset { margin: 0; padding: 0; border: 0; }
+    .quiz-card legend { margin-bottom: .55rem; padding: 0; font-weight: 735; }
+    .quiz-names {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+      gap: .65rem 1rem;
+    }
+    .quiz-name { display: grid; gap: .3rem; min-width: 0; color: var(--muted); font-size: .89rem; font-weight: 680; }
+    .quiz-name input {
+      width: 100%;
+      min-height: 48px;
+      padding: .55rem .7rem;
+      border: 1px solid #a5bdc6;
+      border-radius: .56rem;
+      background: #fff;
+      color: var(--ink);
+      font-size: 1rem;
+    }
+    .quiz-questions { display: grid; gap: .85rem; margin-top: 1.15rem; }
+    .quiz-question { padding: clamp(.65rem, 1.8vw, 1.1rem); border: 1px solid var(--line); border-radius: .8rem; background: #f8fbfc; }
+    .quiz-reaction { margin: 0 0 .65rem; padding: .45rem .4rem; gap: .16em .45em; font-size: clamp(1rem, .86rem + .55vw, 1.26rem); }
+    .quiz-options { display: grid; gap: .48rem; }
+    .quiz-options .option-face {
+      min-height: 49px;
+      justify-content: flex-start;
+      padding: .47rem .6rem;
+      font-size: .95rem;
+    }
+    .quiz-actions { align-items: flex-start; }
+    .quiz-result {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: .8rem 1.5rem;
+      padding: .95rem 1.15rem;
+      border: 1px solid #a4ccd1;
+      border-left: 4px solid var(--primary);
+      border-radius: .72rem;
+      background: var(--teal-soft);
+      overflow-wrap: anywhere;
+    }
+    .quiz-result h3 { margin-bottom: .32rem; color: var(--deep); }
+    .quiz-grade { display: grid; gap: .1rem; color: var(--deep); font-size: .83rem; font-weight: 690; }
+    .quiz-grade output { font-size: clamp(1.4rem, 1.15rem + 1vw, 1.85rem); font-weight: 780; line-height: 1.2; }
+    #comprobante-quiz { color: var(--muted); font-size: .88rem; }
+    .toast {
+      position: fixed;
+      right: max(1rem, env(safe-area-inset-right, 0px));
+      bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+      z-index: 8;
+      max-width: min(360px, calc(100% - 2rem));
+      padding: .72rem 1rem;
+      border: 1px solid #72b699;
+      border-radius: .7rem;
+      background: #175b49;
+      color: #fff;
+      box-shadow: 0 7px 25px #15374629;
+      font-weight: 680;
+      pointer-events: none;
+    }
+
+    @media (hover: hover) {
+      .top-nav a:hover, .tab:hover { background: var(--teal-soft); }
+      .button:hover { background: var(--deep); color: white; }
+      .segment:hover, .switch:hover { border-color: var(--primary); }
+      .option:hover .option-face { border-color: var(--primary); }
+    }
+    @media (min-width: 970px) {
+      .quiz-math-options { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 900px) {
+      .variables { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sim-grid { grid-template-columns: minmax(0, 1fr) minmax(220px, 250px); }
+    }
+    @media (max-width: 740px) {
+      :root { --anchor-offset: 125px; --gutter: .85rem; }
+      .top-bar-inner { flex-direction: column; align-items: stretch; gap: .27rem; padding: .48rem 0 .36rem; }
+      .brand-icon { height: 35px; width: 35px; flex-basis: 35px; }
+      .brand-name { font-size: .79rem; }
+      .brand-area { font-size: .73rem; }
+      .top-nav { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      .top-nav a { padding-inline: .15rem; font-size: .8rem; }
+      .hero { margin-top: 1rem; grid-template-columns: minmax(0, 1fr); }
+      .hero-visual { min-height: 0; max-height: 138px; overflow: hidden; }
+      .hero-visual svg { width: min(100%, 335px); max-height: 138px; }
+      .byline { margin-top: .85rem; }
+      .sim-grid {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "plot" "controls" "units" "note";
+        grid-template-rows: auto;
+        gap: .8rem;
+      }
+      .plot-svg { height: clamp(245px, 47vw, 300px); }
+      .controls { padding: .75rem; }
+      .factor { margin-top: .65rem; }
+      .missions { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 365px) {
+      :root { --gutter: .625rem; }
+      .top-nav {
+        gap: .125rem;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1.15fr) minmax(0, .65fr);
+      }
+      .top-nav a { padding-inline: .1rem; font-size: .73rem; }
+      .theory, .exercise, .sim-grid { padding: .8rem; }
+      .variable { padding: .68rem; }
+      .variable h3 { font-size: .9rem; }
+      .tab { font-size: .86rem; }
+      .species { padding: .67rem; }
+      .builder-fixed { font-size: 1rem; }
+      .legend { column-gap: .62rem; }
+      .unit { padding-inline: .2rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#inicio">Ir al contenido</a>
+  <header class="top-bar" id="barra">
+    <div class="wrap top-bar-inner">
+      <div class="brand">
+        <svg class="brand-icon" viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="10" fill="#0f6b78"></rect>
+          <path d="M11 28V12M11 28h18M14 23c5 0 5-8 13-8" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"></path>
+          <circle cx="27" cy="15" r="2.7" fill="#f2b84b"></circle>
+        </svg>
+        <div>
+          <span class="brand-name">COLEGIO SANTA MARÍA</span>
+          <span class="brand-area">Departamento de Química</span>
+        </div>
+      </div>
+      <nav class="top-nav" aria-label="Secciones de la actividad">
+        <a href="#teoria" aria-current="location">Teoría</a>
+        <a href="#taller">Taller</a>
+        <a href="#simulador">Simulador</a>
+        <a href="#misiones">Misiones</a>
+        <a href="#quiz">Quiz</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inicio" class="wrap" tabindex="-1">
+    <a class="menu-return" href="index.html#guias">← Volver a la página inicial</a>
+    <div class="card hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Actividad interactiva</p>
+        <h1>Introducción a la ecuación de velocidad media <span>y simulador cinético</span></h1>
+        <p class="byline">Docente <strong>Mónica Pérez</strong> · Educación media</p>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <svg viewBox="0 0 450 268" fill="none">
+          <defs>
+            <pattern id="hero-grid" width="26" height="26" patternUnits="userSpaceOnUse">
+              <path d="M26 0H0v26" stroke="#98d6d9" stroke-opacity=".13"></path>
+            </pattern>
+            <linearGradient id="hero-fill" x1="220" x2="220" y1="71" y2="225" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#71e0d0" stop-opacity=".23"></stop>
+              <stop offset="1" stop-color="#71e0d0" stop-opacity="0"></stop>
+            </linearGradient>
+          </defs>
+          <rect x="38" y="25" width="374" height="218" rx="15" fill="#0e4951" stroke="#6faeb2" stroke-opacity=".54"></rect>
+          <rect x="52" y="39" width="346" height="190" rx="9" fill="url(#hero-grid)"></rect>
+          <path d="M67 211h313M67 211V54" stroke="#a2c8ca" stroke-opacity=".73" stroke-width="1.4"></path>
+          <path d="M72 206c49-28 69-106 142-126 50-14 102-15 161-16v147H72Z" fill="url(#hero-fill)"></path>
+          <path d="M72 206c49-28 69-106 142-126 50-14 102-15 161-16" stroke="#77e3d2" stroke-width="3.6" stroke-linecap="round"></path>
+          <path d="M72 60c53 29 72 90 147 111 46 13 103 14 156 15" stroke="#ffc784" stroke-width="3.1" stroke-linecap="round" stroke-dasharray="7 6"></path>
+          <path d="M275 54v157" stroke="#f2b84b" stroke-opacity=".75" stroke-width="1.5" stroke-dasharray="3 5"></path>
+          <circle cx="275" cy="69" r="4.5" fill="#0b434b" stroke="#77e3d2" stroke-width="2"></circle>
+          <circle cx="275" cy="181" r="4.5" fill="#0b434b" stroke="#ffc784" stroke-width="2"></circle>
+          <g stroke="#7cb2b4" stroke-width="1.5">
+            <path d="m127 64 15 10 17-9M324 120l14 13 16-10"></path>
+            <circle cx="127" cy="64" r="5" fill="#ffc784"></circle>
+            <circle cx="142" cy="74" r="6" fill="#0b434b"></circle>
+            <circle cx="159" cy="65" r="4" fill="#ffc784"></circle>
+            <circle cx="324" cy="120" r="5" fill="#77e3d2"></circle>
+            <circle cx="338" cy="133" r="6" fill="#0b434b"></circle>
+            <circle cx="354" cy="123" r="4.5" fill="#77e3d2"></circle>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <aside class="notice" aria-label="Aviso metodológico">
+      <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+        <path d="M14 3.6 5.8 7.1v6.7c0 4.5 3.1 7.9 8.2 10.6 5.1-2.7 8.2-6.1 8.2-10.6V7.1L14 3.6Z" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"></path>
+        <path d="m10.4 13.8 2.35 2.35 4.9-4.9" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+      <div>
+        <strong>Aviso metodológico</strong>
+        <p>En esta fase introductoria trabajarás sin cálculos matemáticos. Practica el planteamiento algebraico, los signos, las unidades y la interpretación gráfica. Registra tus planteamientos en el cuaderno físico.</p>
+      </div>
+    </aside>
+
+    <section class="section card theory" id="teoria" aria-labelledby="titulo-teoria">
+      <h2 id="titulo-teoria">Velocidad Media de Reacción</h2>
+      <p>Durante un intervalo, los reactivos se consumen y los productos se forman. Para comparar sus cambios usamos los coeficientes de la ecuación balanceada.</p>
+      <div class="reaction" role="math" aria-label="a A más b B producen c C más d D">
+        <span class="reaction-side">aA + bB</span><span class="reaction-arrow">→</span><span class="reaction-side">cC + dD</span>
+      </div>
+      <div class="math equation" role="math" aria-label="Velocidad media igual a menos uno sobre a por delta de A sobre delta t, igual a menos uno sobre b por delta de B sobre delta t, igual a uno sobre c por delta de C sobre delta t, igual a uno sobre d por delta de D sobre delta t.">
+        <span class="equation-term" aria-hidden="true">
+          <span>V<sub>M</sub> = −</span>
+          <span class="frac"><span class="frac-top">1</span><span class="frac-bottom">a</span></span>
+          <span class="frac"><span class="frac-top">Δ[A]</span><span class="frac-bottom">Δt</span></span>
+        </span>
+        <span class="equation-term" aria-hidden="true">
+          <span>= −</span>
+          <span class="frac"><span class="frac-top">1</span><span class="frac-bottom">b</span></span>
+          <span class="frac"><span class="frac-top">Δ[B]</span><span class="frac-bottom">Δt</span></span>
+        </span>
+        <span class="equation-term" aria-hidden="true">
+          <span>=</span>
+          <span class="frac"><span class="frac-top">1</span><span class="frac-bottom">c</span></span>
+          <span class="frac"><span class="frac-top">Δ[C]</span><span class="frac-bottom">Δt</span></span>
+        </span>
+        <span class="equation-term" aria-hidden="true">
+          <span>=</span>
+          <span class="frac"><span class="frac-top">1</span><span class="frac-bottom">d</span></span>
+          <span class="frac"><span class="frac-top">Δ[D]</span><span class="frac-bottom">Δt</span></span>
+        </span>
+      </div>
+
+      <div class="variables">
+        <article class="variable">
+          <h3>[A], [B], [C], [D]</h3>
+          <p>Concentraciones en <span class="no-wrap">mol · L<sup>−1</sup></span>. Los corchetes significan concentración.</p>
+        </article>
+        <article class="variable">
+          <h3>a, b, c, d</h3>
+          <p>Coeficientes estequiométricos. Divide entre el de la especie que estás midiendo.</p>
+        </article>
+        <article class="variable">
+          <h3>Δ[X] = [X]<sub>f</sub> − [X]<sub>i</sub></h3>
+          <p>Cambio de concentración: valor final menos inicial.</p>
+        </article>
+        <article class="variable">
+          <h3>Δt = t<sub>f</sub> − t<sub>i</sub></h3>
+          <p>Tiempo transcurrido. En esta guía se calcula primero en segundos.</p>
+        </article>
+      </div>
+      <p class="sign-note"><strong>Signos:</strong> al consumirse un reactivo, <span class="no-wrap">Δ[reactivo] &lt; 0</span>; el signo − de la fórmula da una velocidad positiva. Al formarse un producto, <span class="no-wrap">Δ[producto] &gt; 0</span> y se usa +. La velocidad media tiene unidades <strong class="no-wrap">mol · L<sup>−1</sup> · s<sup>−1</sup></strong> (<span class="no-wrap">M · s<sup>−1</sup></span>). Modelo a volumen constante, sin acumulación de intermediarios.</p>
+    </section>
+
+    <section class="section" id="taller" aria-labelledby="titulo-taller">
+      <div class="section-head">
+        <h2 id="titulo-taller">Taller de planteamiento algebraico</h2>
+        <p>Elige el signo y el divisor para cada especie. Luego selecciona la ecuación despejada y registra tus dos planteamientos en el cuaderno.</p>
+      </div>
+      <div class="card">
+        <div class="tabs" id="pestanas" role="tablist" aria-label="Ejercicios de planteamiento"></div>
+        <div id="ejercicios"></div>
+        <noscript><p class="exercise">Abre el archivo en un navegador con JavaScript habilitado para usar el taller y el simulador.</p></noscript>
+      </div>
+    </section>
+
+    <section class="section" id="simulador" aria-labelledby="titulo-simulador">
+      <div class="section-head">
+        <h2 id="titulo-simulador">Simulador cinético</h2>
+        <p>Cambia los factores y observa la inclinación de las curvas y el tiempo que tarda el sistema en acercarse al equilibrio.</p>
+      </div>
+      <div class="card sim-grid">
+        <figure class="plot">
+          <h3>Concentración frente al tiempo</h3>
+          <ul class="legend" aria-label="Leyenda de la gráfica">
+            <li><span class="swatch swatch-reactant" aria-hidden="true"></span>Reactivos [R]</li>
+            <li><span class="swatch" aria-hidden="true"></span>Productos [P]</li>
+            <li><span class="swatch swatch-marker" aria-hidden="true"></span>Cerca del equilibrio</li>
+          </ul>
+          <div class="plot-shell">
+            <svg id="grafica" class="plot-svg" viewBox="0 0 720 360" role="img" aria-labelledby="grafica-titulo grafica-descripcion">
+              <title id="grafica-titulo">Concentración de reactivos y productos en función del tiempo</title>
+              <desc id="grafica-descripcion">La concentración de reactivos baja y la de productos sube. Un trazo vertical marca el tiempo de acercamiento al equilibrio.</desc>
+              <defs>
+                <linearGradient id="area-producto" x1="0%" x2="0%" y1="0%" y2="100%">
+                  <stop offset="0%" stop-color="#21acac" stop-opacity=".18"></stop>
+                  <stop offset="100%" stop-color="#21acac" stop-opacity=".025"></stop>
+                </linearGradient>
+              </defs>
+              <path id="cuadricula" class="grid-lines"></path>
+              <path id="area-p" fill="url(#area-producto)"></path>
+              <path id="ejes" class="axes"></path>
+              <line id="marca-equilibrio" class="plot-marker"></line>
+              <path id="curva-r" class="plot-curve plot-reactant"></path>
+              <path id="curva-p" class="plot-curve plot-product"></path>
+              <circle id="punto-r" class="marker-point marker-r" r="4.2"></circle>
+              <circle id="punto-p" class="marker-point marker-p" r="4.2"></circle>
+              <text x="14" y="23">Concentración [mol·L⁻¹]</text>
+              <text id="eje-tiempo" text-anchor="middle">Tiempo [s]</text>
+            </svg>
+          </div>
+          <figcaption id="estado-grafica" class="sr-only" role="status" aria-live="polite"></figcaption>
+        </figure>
+
+        <div class="controls" id="controles">
+          <h3>Factores cinéticos</h3>
+          <fieldset class="factor">
+            <legend>Temperatura</legend>
+            <div class="segments">
+              <button class="segment" type="button" data-factor="temperature" data-value="low" aria-pressed="false">Baja <small>(Frío)</small></button>
+              <button class="segment" type="button" data-factor="temperature" data-value="normal" aria-pressed="true">Normal</button>
+              <button class="segment" type="button" data-factor="temperature" data-value="high" aria-pressed="false">Alta <small>(Calor)</small></button>
+            </div>
+          </fieldset>
+          <fieldset class="factor">
+            <legend>Concentración inicial</legend>
+            <div class="segments">
+              <button class="segment" type="button" data-factor="concentration" data-value="low" aria-pressed="false">Baja</button>
+              <button class="segment" type="button" data-factor="concentration" data-value="medium" aria-pressed="true">Media</button>
+              <button class="segment" type="button" data-factor="concentration" data-value="high" aria-pressed="false">Alta</button>
+            </div>
+          </fieldset>
+          <fieldset class="factor">
+            <legend>Catalizador</legend>
+            <button id="catalizador" class="switch" type="button" role="switch" aria-label="Catalizador" aria-checked="false">
+              <span id="texto-catalizador">Sin Catalizador</span>
+              <span class="switch-track" aria-hidden="true"></span>
+            </button>
+          </fieldset>
+        </div>
+
+        <div class="unit-visor" role="group" aria-label="Unidades de la gráfica">
+          <div class="unit"><span>Concentración</span><strong>mol·L<sup>−1</sup></strong></div>
+          <div class="unit"><span>Tiempo</span><strong>s</strong></div>
+          <div class="unit"><span>Pendiente</span><strong>mol·L<sup>−1</sup>·s<sup>−1</sup></strong></div>
+        </div>
+        <p class="model-note">Modelo reversible R ⇌ P a volumen constante. El trazo vertical marca cuándo las concentraciones están cerca del equilibrio. En este modelo, la temperatura y el catalizador cambian la rapidez. Una concentración inicial más alta deja más producto al final.</p>
+      </div>
+    </section>
+
+    <section class="section" id="misiones" aria-labelledby="titulo-misiones">
+      <div class="missions-heading">
+        <div class="section-head">
+          <h2 id="titulo-misiones">Misiones de manipulación gráfica</h2>
+          <p>Ajusta los controles del simulador. Comprueba cada reto con la configuración que dejaste activa.</p>
+        </div>
+        <a class="back-to-plot" href="#simulador">
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 13V3M4 7l4-4 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          Volver al simulador
+        </a>
+      </div>
+      <div class="progress-line">
+        <progress id="progreso" max="3" value="0" aria-label="Progreso de las misiones"></progress>
+        <span id="texto-progreso">0 de 3 completadas</span>
+      </div>
+      <div class="missions">
+        <article class="card mission" data-mission="rapidez">
+          <div class="mission-header">
+            <h3>Misión 1</h3>
+            <span class="mission-status" hidden>✓ Completada</span>
+          </div>
+          <p class="mission-goal">Ajusta los factores de reacción para lograr que los reactivos se consuman lo más rápido posible (pendiente máxima) sin aumentar la concentración inicial.</p>
+          <p class="mission-context">Usa como referencia la concentración inicial Media del arranque.</p>
+          <div class="mission-action">
+            <button class="button button-secondary" type="button" aria-label="Comprobar Gráfica de la misión 1">Comprobar Gráfica</button>
+            <p class="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </article>
+        <article class="card mission" data-mission="lentitud">
+          <div class="mission-header">
+            <h3>Misión 2</h3>
+            <span class="mission-status" hidden>✓ Completada</span>
+          </div>
+          <p class="mission-goal">Configura el sistema para obtener una reacción lenta donde el cambio de concentración <span class="no-wrap">Δ[R]</span> sea moderado y tome el mayor tiempo <span class="no-wrap">Δt</span> posible.</p>
+          <div class="mission-action">
+            <button class="button button-secondary" type="button" aria-label="Comprobar Gráfica de la misión 2">Comprobar Gráfica</button>
+            <p class="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </article>
+        <article class="card mission" data-mission="producto">
+          <div class="mission-header">
+            <h3>Misión 3</h3>
+            <span class="mission-status" hidden>✓ Completada</span>
+          </div>
+          <p class="mission-goal">Logra el mayor rendimiento final de productos [P] en el menor tiempo posible.</p>
+          <p class="mission-context">Compara la concentración final de producto a igual volumen.</p>
+          <div class="mission-action">
+            <button class="button button-secondary" type="button" aria-label="Comprobar Gráfica de la misión 3">Comprobar Gráfica</button>
+            <p class="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </article>
+      </div>
+      <p class="storage-notice" id="aviso-guardado" hidden>El navegador tiene bloqueado el guardado. El progreso se conserva mientras esta página siga abierta.</p>
+    </section>
+
+    <section class="section" id="quiz" aria-labelledby="titulo-quiz">
+      <div class="section-head">
+        <h2 id="titulo-quiz">Quiz en parejas</h2>
+        <p>Respondan tres preguntas sobre lo practicado en el taller. Todas tienen el mismo valor y la nota sobre 10 aparece al entregar.</p>
+      </div>
+      <div class="card quiz-card">
+        <form id="formulario-quiz" aria-describedby="regla-quiz" autocomplete="off">
+          <fieldset>
+            <legend>Integrantes</legend>
+            <div class="quiz-names">
+              <label class="quiz-name" for="integrante-1">
+                Nombre y apellido de la integrante 1
+                <input id="integrante-1" type="text" required maxlength="120" autocapitalize="words" spellcheck="false">
+              </label>
+              <label class="quiz-name" for="integrante-2">
+                Nombre y apellido de la integrante 2
+                <input id="integrante-2" type="text" required maxlength="120" autocapitalize="words" spellcheck="false">
+              </label>
+            </div>
+          </fieldset>
+          <div class="quiz-questions" id="preguntas-quiz"></div>
+          <p class="sign-note" id="regla-quiz"><strong>Entrega única.</strong> Revisen los nombres y las respuestas. Al entregar, el intento queda cerrado en este navegador.</p>
+          <div class="form-action quiz-actions">
+            <button class="button" id="entregar-quiz" type="submit" disabled>Entregar quiz</button>
+            <p class="form-summary feedback" id="aviso-quiz" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+        <div class="quiz-result" id="resultado-quiz" role="region" aria-labelledby="titulo-resultado-quiz" aria-describedby="pareja-quiz nota-quiz comprobante-quiz" tabindex="-1" hidden>
+          <div>
+            <h3 id="titulo-resultado-quiz">Quiz entregado</h3>
+            <p id="pareja-quiz"></p>
+            <p id="comprobante-quiz"></p>
+          </div>
+          <div class="quiz-grade">
+            <span id="titulo-nota-quiz">Nota final</span>
+            <output id="nota-quiz" aria-labelledby="titulo-nota-quiz"></output>
+          </div>
+        </div>
+        <noscript><p class="storage-notice">Abre el HTML en un navegador con JavaScript habilitado para presentar el quiz.</p></noscript>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" hidden aria-hidden="true"></div>
+  <script>
+    (() => {
+      "use strict";
+
+      const exercises = [
+        {
+          reactants: [["N₂", 1], ["H₂", 3]],
+          products: [["NH₃", 2]],
+          reference: "H₂",
+          target: "NH₃",
+          choices: ["inverse", "correct", "positive"]
+        },
+        {
+          reactants: [["SO₂", 2], ["O₂", 1]],
+          products: [["SO₃", 2]],
+          reference: "O₂",
+          target: "SO₃",
+          choices: ["positive", "inverse", "correct"]
+        },
+        {
+          reactants: [["C₃H₈", 1], ["O₂", 5]],
+          products: [["CO₂", 3], ["H₂O", 4]],
+          reference: "O₂",
+          target: "H₂O",
+          choices: ["correct", "positive", "inverse"]
+        }
+      ];
+
+      const fraction = (top, bottom) =>
+        '<span class="frac"><span class="frac-top">' + top +
+        '</span><span class="frac-bottom">' + bottom + '</span></span>';
+      const rateTerm = species => fraction("Δ[" + species + "]", "Δt");
+      const chevron = '<svg viewBox="0 0 10 8" fill="none" aria-hidden="true"><path d="m1 2 4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>';
+      const divisors = [1, 2, 3, 4, 5];
+      const sideText = species => species.map(([formula, coefficient]) =>
+        (coefficient === 1 ? "" : coefficient) + formula).join(" + ");
+
+      function pickerMarkup(label, control, options, spokenLabel, feedbackId, face) {
+        return '<label class="picker"><span class="picker-title">' + label +
+          '</span><span class="picker-face" aria-hidden="true">' + face + chevron +
+          '</span><select data-control="' + control + '" aria-label="' + spokenLabel +
+          '" aria-describedby="' + feedbackId + '"><option value="">Elige</option>' +
+          options + '</select></label>';
+      }
+
+      function speciesMarkup(formula, coefficient, sign, feedbackId) {
+        const signs = '<option value="+">+</option><option value="−">−</option>';
+        const factors = divisors.map(divisor => '<option value="' + divisor + '">Divisor ' + divisor + '</option>').join("");
+        const signFace = '<span class="picker-value math">?</span>';
+        const factorFace = '<span class="picker-value math">' + fraction(1, "?") + '</span>';
+
+        return `
+          <div class="species" data-sign="${sign}" data-coefficient="${coefficient}">
+            <h4>${formula}</h4>
+            <div class="builder">
+              <span class="builder-fixed math" aria-hidden="true"><span>V<sub>M</sub> =</span></span>
+              ${pickerMarkup("Signo", "sign", signs, "Signo de " + formula, feedbackId, signFace)}
+              ${pickerMarkup("Divisor", "divisor", factors, "Coeficiente divisor de " + formula, feedbackId, factorFace)}
+              <span class="builder-fixed math" role="math" aria-label="Cambio de concentración de ${formula} sobre el tiempo transcurrido">${rateTerm(formula)}</span>
+            </div>
+            <p class="species-feedback" id="${feedbackId}" hidden></p>
+          </div>`;
+      }
+
+      function exerciseMarkup(exercise, index) {
+        const id = index + 1;
+        const left = sideText(exercise.reactants);
+        const right = sideText(exercise.products);
+        const referenceCoefficient = exercise.reactants.find(([formula]) => formula === exercise.reference)[1];
+        const targetCoefficient = exercise.products.find(([formula]) => formula === exercise.target)[1];
+        const species = exercise.reactants.map(([formula, coefficient], i) =>
+          speciesMarkup(formula, coefficient, "−", "retro-" + id + "-r" + i))
+          .concat(exercise.products.map(([formula, coefficient], i) =>
+            speciesMarkup(formula, coefficient, "+", "retro-" + id + "-p" + i))).join("");
+
+        const options = exercise.choices.map(choice => {
+          const sign = choice === "positive" ? "+" : "−";
+          const top = choice === "inverse" ? referenceCoefficient : targetCoefficient;
+          const bottom = choice === "inverse" ? targetCoefficient : referenceCoefficient;
+          const spokenSign = choice === "positive" ? "más" : "menos";
+          const label = "Variación de " + exercise.target + " sobre delta t, igual a " + spokenSign +
+            " " + top + " sobre " + bottom + " por la variación de " + exercise.reference + " sobre delta t";
+          return `
+            <label class="option">
+              <input type="radio" name="despeje-${id}" value="${choice}" aria-label="${label}" aria-describedby="retro-despeje-${id}">
+              <span class="option-face" aria-hidden="true">
+                <span class="math equation-term">${rateTerm(exercise.target)}<span>= ${sign}</span>${fraction(top, bottom)}${rateTerm(exercise.reference)}</span>
+              </span>
+            </label>`;
+        }).join("");
+
+        return `
+          <div class="exercise" id="ejercicio-${id}" role="tabpanel" aria-labelledby="pestana-${id}" ${index === 0 ? "" : "hidden"}>
+            <form novalidate>
+              <div class="reaction" role="math" aria-label="${left} producen ${right}">
+                <span class="reaction-side">${left}</span><span class="reaction-arrow">→</span><span class="reaction-side">${right}</span>
+              </div>
+              <div class="builder-header">
+                <h3>Arma la ecuación de velocidad media</h3>
+                <div class="divisor-key" role="group" aria-label="Factores desde uno sobre uno hasta uno sobre cinco">
+                  <span>Factores disponibles</span>
+                  ${divisors.map(divisor => '<span class="math" aria-hidden="true">' + fraction(1, divisor) + '</span>').join("")}
+                </div>
+              </div>
+              <div class="species-grid">${species}</div>
+              <fieldset class="rearrangement">
+                <legend>Despeja la velocidad de aparición</legend>
+                <p>Expresa la velocidad de aparición de <strong>${exercise.target}</strong> a partir del cambio de concentración de <strong>${exercise.reference}</strong> al consumirse.</p>
+                <div class="choices">${options}</div>
+                <p class="choice-feedback" id="retro-despeje-${id}" hidden></p>
+              </fieldset>
+              <div class="form-action">
+                <button class="button" type="submit">Verificar Planteamiento</button>
+                <p class="form-summary feedback" role="status" aria-live="polite"></p>
+              </div>
+            </form>
+          </div>`;
+      }
+
+      const tabList = document.getElementById("pestanas");
+      tabList.innerHTML = exercises.map((_, index) => {
+        const id = index + 1;
+        return `<button class="tab" type="button" role="tab" id="pestana-${id}" aria-controls="ejercicio-${id}" aria-selected="${index === 0}" tabindex="${index === 0 ? 0 : -1}">Ejercicio ${id}<span class="tab-check" hidden><span aria-hidden="true">✓</span><span class="sr-only">, correcto</span></span></button>`;
+      }).join("");
+      const exerciseList = document.getElementById("ejercicios");
+      exerciseList.innerHTML = exercises.map(exerciseMarkup).join("");
+      const tabs = Array.from(tabList.querySelectorAll("button"));
+      const panels = Array.from(exerciseList.children);
+
+      function activateTab(index, focus) {
+        tabs.forEach((tab, i) => {
+          tab.setAttribute("aria-selected", String(i === index));
+          tab.tabIndex = i === index ? 0 : -1;
+          panels[i].hidden = i !== index;
+        });
+        if (focus) tabs[index].focus();
+      }
+
+      tabs.forEach((tab, index) => {
+        tab.addEventListener("click", () => activateTab(index, false));
+        tab.addEventListener("keydown", event => {
+          const order = ["ArrowLeft", "ArrowRight", "Home", "End"];
+          if (!order.includes(event.key)) return;
+          const last = tabs.length - 1;
+          const targets = [(index + last) % tabs.length, (index + 1) % tabs.length, 0, last];
+          event.preventDefault();
+          activateTab(targets[order.indexOf(event.key)], true);
+        });
+      });
+
+      function setFeedback(element, state, message) {
+        if (state) {
+          element.dataset.state = state;
+        } else {
+          delete element.dataset.state;
+        }
+        element.textContent = message;
+      }
+
+      function markSelect(select, correct) {
+        select.closest(".picker").dataset.state = correct ? "good" : "bad";
+        select.setAttribute("aria-invalid", String(!correct));
+      }
+
+      function verifySpecies(card) {
+        const sign = card.querySelector("[data-control='sign']");
+        const divisor = card.querySelector("[data-control='divisor']");
+        const correctSign = sign.value === card.dataset.sign;
+        const correctDivisor = divisor.value === card.dataset.coefficient;
+        const complete = Boolean(sign.value && divisor.value);
+        const correct = correctSign && correctDivisor;
+        const hints = [];
+
+        if (!correctSign) hints.push("El signo compensa el sentido del cambio de concentración.");
+        if (!correctDivisor) hints.push("El divisor es el coeficiente de esta especie en la reacción balanceada.");
+        markSelect(sign, correctSign);
+        markSelect(divisor, correctDivisor);
+
+        card.dataset.state = correct ? "good" : "bad";
+        const message = correct ? "✓ Término correcto." : hints.join(" ");
+        const feedback = card.querySelector(".species-feedback");
+        feedback.textContent = complete ? message : "Elige el signo y el divisor.";
+        feedback.hidden = false;
+        return { complete, correct };
+      }
+
+      function verifyChoice(fieldset) {
+        const selected = fieldset.querySelector(":checked");
+        const complete = Boolean(selected);
+        const correct = selected?.value === "correct";
+        const hints = {
+          inverse: "Usa la operación inversa para trasladar el divisor del producto. ¿Cuál coeficiente queda arriba?",
+          positive: "Revisa el signo del término del reactivo al igualar las dos expresiones de velocidad media."
+        };
+        const feedback = fieldset.querySelector(".choice-feedback");
+        const message = correct ? "✓ Despeje correcto." : hints[selected?.value] || "Selecciona una ecuación.";
+        fieldset.dataset.state = correct ? "good" : "bad";
+        setFeedback(feedback, fieldset.dataset.state, message);
+        feedback.hidden = false;
+        return { complete, correct };
+      }
+
+      panels.forEach((panel, index) => {
+        const form = panel.querySelector("form");
+        const summary = panel.querySelector(".form-summary");
+        const tabCheck = tabs[index].querySelector(".tab-check");
+
+        form.addEventListener("change", event => {
+          const control = event.target;
+          if (control.tagName === "SELECT") {
+            const picker = control.closest(".picker");
+            const indicator = picker.querySelector(control.dataset.control === "sign" ? ".picker-value" : ".frac-bottom");
+            indicator.textContent = control.value || "?";
+            control.removeAttribute("aria-invalid");
+            delete picker.dataset.state;
+            const card = control.closest(".species");
+            card.querySelector(".species-feedback").hidden = true;
+            delete card.dataset.state;
+          } else {
+            const group = control.closest(".rearrangement");
+            group.querySelector(".choice-feedback").hidden = true;
+            delete group.dataset.state;
+          }
+          tabCheck.hidden = true;
+          setFeedback(summary, "", "");
+        });
+
+        form.addEventListener("submit", event => {
+          event.preventDefault();
+          const terms = Array.from(panel.querySelectorAll(".species"), verifySpecies);
+          const choice = verifyChoice(panel.querySelector(".rearrangement"));
+          const correct = terms.every(term => term.correct) && choice.correct;
+          const complete = terms.every(term => term.complete) && choice.complete;
+          const message = correct
+            ? "✓ Planteamiento correcto. Registra la ecuación y el despeje en tu cuaderno."
+            : complete ? "Revisa las pistas de los términos o del despeje señalados."
+              : "Completa las selecciones señaladas y vuelve a verificar.";
+          setFeedback(summary, correct ? "good" : "bad", message);
+          tabCheck.hidden = !correct;
+        });
+      });
+
+      const settings = { temperature: "normal", concentration: "medium", catalyst: false };
+      const relaxation = { low: 3.65, normal: 5.8, high: 8.1 };
+      const initialLevels = { low: .46, medium: .75, high: 1.02 };
+      const equilibriumFraction = .78;
+      const nearEquilibrium = .95;
+      const concentrationScale = 1.12;
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const svg = document.getElementById("grafica");
+      const grid = document.getElementById("cuadricula");
+      const axes = document.getElementById("ejes");
+      const timeLabel = document.getElementById("eje-tiempo");
+      const reactantPath = document.getElementById("curva-r");
+      const productPath = document.getElementById("curva-p");
+      const productArea = document.getElementById("area-p");
+      const timeMarker = document.getElementById("marca-equilibrio");
+      const reactantPoint = document.getElementById("punto-r");
+      const productPoint = document.getElementById("punto-p");
+      const graphStatus = document.getElementById("estado-grafica");
+
+      let plotBox;
+      let frame = 0;
+      let displayedModel = currentModel();
+
+      function currentModel() {
+        return {
+          initial: initialLevels[settings.concentration],
+          rate: relaxation[settings.temperature] * (settings.catalyst ? 1.55 : 1)
+        };
+      }
+
+      // En el modelo R ⇌ P, los factores de rapidez mantienen la proporción de equilibrio.
+      function productAt(time, model) {
+        return model.initial * equilibriumFraction * (1 - Math.exp(-model.rate * time));
+      }
+
+      function drawGraph(model) {
+        if (!plotBox) return;
+        const { left, right, top, bottom } = plotBox;
+        const x = time => left + (right - left) * time;
+        const y = concentration => bottom - (bottom - top) * concentration / concentrationScale;
+        const product = [];
+        const reactant = [];
+
+        for (let i = 0; i <= 84; i += 1) {
+          const time = i / 84;
+          const px = x(time).toFixed(2);
+          const concentration = productAt(time, model);
+          product.push(px + " " + y(concentration).toFixed(2));
+          reactant.push(px + " " + y(model.initial - concentration).toFixed(2));
+        }
+
+        const productLine = "M" + product.join("L");
+        productPath.setAttribute("d", productLine);
+        reactantPath.setAttribute("d", "M" + reactant.join("L"));
+        productArea.setAttribute("d", productLine + "L" + right + " " + bottom + "L" + left + " " + bottom + "Z");
+
+        const approachTime = -Math.log(1 - nearEquilibrium) / model.rate;
+        const markerX = x(approachTime);
+        const markerProduct = productAt(approachTime, model);
+
+        timeMarker.setAttribute("x1", markerX);
+        timeMarker.setAttribute("x2", markerX);
+        timeMarker.setAttribute("y1", top);
+        timeMarker.setAttribute("y2", bottom);
+        reactantPoint.setAttribute("cx", markerX);
+        reactantPoint.setAttribute("cy", y(model.initial - markerProduct));
+        productPoint.setAttribute("cx", markerX);
+        productPoint.setAttribute("cy", y(markerProduct));
+      }
+
+      function resizeGraph() {
+        const bounds = svg.getBoundingClientRect();
+        const width = Math.round(bounds.width);
+        const height = Math.round(bounds.height);
+        if (!width || !height) return;
+
+        svg.setAttribute("viewBox", "0 0 " + width + " " + height);
+        plotBox = { left: 19, right: width - 14, top: 36, bottom: height - 35 };
+        const { left, right, top, bottom } = plotBox;
+        const lines = [];
+        const columns = width < 430 ? 5 : 8;
+        for (let i = 0; i <= columns; i += 1) {
+          const x = left + (right - left) * i / columns;
+          lines.push("M" + x + " " + top + "V" + bottom);
+        }
+        for (let i = 0; i <= 5; i += 1) {
+          const y = top + (bottom - top) * i / 5;
+          lines.push("M" + left + " " + y + "H" + right);
+        }
+        grid.setAttribute("d", lines.join(""));
+        axes.setAttribute("d", "M" + left + " " + top + "V" + bottom + "H" + right);
+        timeLabel.setAttribute("x", (left + right) / 2);
+        timeLabel.setAttribute("y", height - 12);
+        drawGraph(displayedModel);
+      }
+
+      function updateGraph() {
+        const goal = currentModel();
+        const previous = displayedModel;
+        cancelAnimationFrame(frame);
+
+        if (reducedMotion.matches) {
+          displayedModel = goal;
+          drawGraph(goal);
+          return;
+        }
+
+        const start = performance.now();
+        function animate(now) {
+          const progress = Math.min(1, (now - start) / 330);
+          const ease = 1 - Math.pow(1 - progress, 3);
+          displayedModel = {
+            rate: previous.rate + (goal.rate - previous.rate) * ease,
+            initial: previous.initial + (goal.initial - previous.initial) * ease
+          };
+          drawGraph(displayedModel);
+          if (progress < 1) frame = requestAnimationFrame(animate);
+        }
+        frame = requestAnimationFrame(animate);
+      }
+
+      const factorControls = Array.from(document.querySelectorAll("[data-factor]"));
+      const catalyst = document.getElementById("catalizador");
+      const catalystLabel = document.getElementById("texto-catalizador");
+      const missionCards = Array.from(document.querySelectorAll("[data-mission]"));
+
+      function updateControls(announcement) {
+        factorControls.forEach(button => {
+          button.setAttribute("aria-pressed", String(settings[button.dataset.factor] === button.dataset.value));
+        });
+        catalyst.setAttribute("aria-checked", String(settings.catalyst));
+        catalystLabel.textContent = settings.catalyst ? "Con Catalizador" : "Sin Catalizador";
+        graphStatus.textContent = announcement;
+        missionCards.forEach(card => setFeedback(card.querySelector(".feedback"), "", ""));
+        updateGraph();
+      }
+
+      factorControls.forEach(button => button.addEventListener("click", () => {
+        const { factor, value } = button.dataset;
+        const previous = settings[factor];
+        if (previous === value) return;
+
+        settings[factor] = value;
+        const levels = factor === "temperature" ? relaxation : initialLevels;
+        const increased = levels[value] > levels[previous];
+        const message = factor === "temperature"
+          ? (increased ? "Las curvas se inclinan más y el equilibrio se aproxima en menos tiempo."
+            : "Las curvas se inclinan menos y el equilibrio se aproxima en más tiempo.")
+          : (increased ? "Hay más reactivo inicial, la pendiente inicial aumenta en magnitud y se forma más producto al final."
+            : "Hay menos reactivo inicial, la pendiente inicial disminuye en magnitud y se forma menos producto al final.");
+        updateControls(message);
+      }));
+
+      catalyst.addEventListener("click", () => {
+        settings.catalyst = !settings.catalyst;
+        updateControls(settings.catalyst
+          ? "El catalizador acorta el tiempo para acercarse al equilibrio."
+          : "Sin catalizador, se tarda más en acercarse al equilibrio.");
+      });
+
+      const missions = {
+        rapidez: {
+          solution: { concentration: "medium", temperature: "high", catalyst: true },
+          hints: {
+            concentration: "Conserva la concentración inicial Media. Observa qué factores vuelven más inclinada la curva de reactivos.",
+            temperature: "Prueba una temperatura que haga más inclinada la curva roja al comienzo.",
+            catalyst: "Usa el factor que acerca las curvas al equilibrio más pronto sin cambiar la concentración inicial."
+          },
+          success: "✓ La curva de reactivos desciende con la mayor rapidez posible desde la concentración Media."
+        },
+        lentitud: {
+          solution: { concentration: "medium", temperature: "low", catalyst: false },
+          hints: {
+            concentration: "Busca una separación intermedia entre el comienzo y el final de la curva de reactivos.",
+            temperature: "Prueba una temperatura que desplace la línea punteada de equilibrio hacia la derecha.",
+            catalyst: "Revisa el efecto del catalizador sobre el tiempo necesario para acercarse al equilibrio."
+          },
+          success: "✓ El cambio de concentración de reactivos es intermedio y el acercamiento al equilibrio tarda más."
+        },
+        producto: {
+          solution: { concentration: "high", temperature: "high", catalyst: true },
+          hints: {
+            concentration: "Ajusta la cantidad inicial de reactivo para que la curva de producto termine lo más arriba posible.",
+            temperature: "La altura final ya está bien. Prueba una temperatura que adelante la línea punteada de equilibrio.",
+            catalyst: "Mantén la altura final de la curva azul y usa el factor que adelanta el acercamiento al equilibrio."
+          },
+          success: "✓ La curva de productos termina más arriba y se acerca al equilibrio en el menor tiempo."
+        }
+      };
+
+      const completed = new Set();
+      const storagePrefix = "santamaria.velocidad-media.mision.v1.";
+      const storageNotice = document.getElementById("aviso-guardado");
+      const progress = document.getElementById("progreso");
+      const progressLabel = document.getElementById("texto-progreso");
+      const toast = document.getElementById("toast");
+      let toastTimer;
+
+      function updateProgress() {
+        missionCards.forEach(card => {
+          const done = completed.has(card.dataset.mission);
+          card.dataset.completed = String(done);
+          card.querySelector(".mission-status").hidden = !done;
+        });
+        progress.value = completed.size;
+        progressLabel.textContent = completed.size + " de " + missionCards.length + " completadas";
+      }
+
+      function readProgress() {
+        try {
+          const saved = Object.keys(missions).filter(id => window.localStorage.getItem(storagePrefix + id) === "1");
+          completed.clear();
+          saved.forEach(id => completed.add(id));
+        } catch {
+          storageNotice.hidden = false;
+        }
+        updateProgress();
+      }
+
+      function saveMission(id) {
+        completed.add(id);
+        try {
+          window.localStorage.setItem(storagePrefix + id, "1");
+        } catch {
+          storageNotice.hidden = false;
+        }
+        updateProgress();
+      }
+
+      function showToast(message) {
+        clearTimeout(toastTimer);
+        toast.textContent = message;
+        toast.hidden = false;
+        toastTimer = setTimeout(() => { toast.hidden = true; }, 3600);
+      }
+
+      missionCards.forEach((card, index) => card.querySelector("button").addEventListener("click", () => {
+        const id = card.dataset.mission;
+        const mission = missions[id];
+        const incorrect = Object.keys(mission.solution).find(factor => settings[factor] !== mission.solution[factor]);
+        const feedback = card.querySelector(".feedback");
+        if (incorrect) {
+          setFeedback(feedback, "bad", mission.hints[incorrect]);
+          return;
+        }
+
+        saveMission(id);
+        setFeedback(feedback, "good", mission.success);
+        showToast("¡Bien hecho! Misión " + (index + 1) + " completada.");
+      }));
+
+      window.addEventListener("storage", event => {
+        if (event.key === null || event.key.startsWith(storagePrefix)) readProgress();
+      });
+
+      function quizEquation(left, spokenLeft, sign, top, bottom, species) {
+        const spokenSign = sign === "+" ? "más" : "menos";
+        return {
+          html: `<span class="equation-term math">${left}<span>= ${sign}</span>${fraction(top, bottom)}${rateTerm(species)}</span>`,
+          label: `${spokenLeft}, igual a ${spokenSign} ${top} sobre ${bottom} por el cambio de concentración de ${species} sobre delta t`
+        };
+      }
+
+      function initializeQuiz() {
+        const vm = '<span>V<sub>M</sub></span>';
+        const co2 = rateTerm("CO₂");
+        const co2Rate = "Velocidad de aparición de CO₂";
+        const questions = [
+          {
+            prompt: "Al consumirse el H₂, ¿qué expresión representa la velocidad media de la reacción a partir de su cambio de concentración?",
+            options: [
+              quizEquation(vm, "Velocidad media", "+", 1, 3, "H₂"),
+              quizEquation(vm, "Velocidad media", "−", 1, 3, "H₂"),
+              quizEquation(vm, "Velocidad media", "−", 1, 2, "H₂")
+            ],
+            correct: 1
+          },
+          {
+            prompt: "Una pareja usa el SO₂ que se consume y otra usa el SO₃ que se forma. ¿Qué decisión hace equivalentes sus planteamientos de velocidad media para el mismo intervalo?",
+            options: [
+              "Usar el mismo signo y dividir ambos términos entre 2.",
+              "Usar signos opuestos y dividir solo el término del SO₂ entre 2.",
+              "Usar signos opuestos y dividir ambos términos entre 2."
+            ],
+            correct: 2
+          },
+          {
+            prompt: "¿Cómo queda despejada la velocidad de aparición de CO₂ a partir del cambio de concentración del O₂ que se consume?",
+            options: [
+              quizEquation(co2, co2Rate, "−", 3, 5, "O₂"),
+              quizEquation(co2, co2Rate, "−", 5, 3, "O₂"),
+              quizEquation(co2, co2Rate, "+", 3, 5, "O₂")
+            ],
+            correct: 0
+          }
+        ];
+        const form = document.getElementById("formulario-quiz");
+        const container = document.getElementById("preguntas-quiz");
+        const nameInputs = [document.getElementById("integrante-1"), document.getElementById("integrante-2")];
+        const submit = document.getElementById("entregar-quiz");
+        const feedback = document.getElementById("aviso-quiz");
+        const result = document.getElementById("resultado-quiz");
+        const storageKey = "santamaria.velocidad-media.quiz.v1";
+        const gradeFormat = new Intl.NumberFormat("es-CO", { maximumFractionDigits: 2 });
+        let delivered = false;
+        let saving = false;
+
+        container.innerHTML = questions.map(({ prompt, options }, index) => {
+          const left = sideText(exercises[index].reactants);
+          const right = sideText(exercises[index].products);
+          const optionMarkup = options.map((option, choice) => {
+            const formula = typeof option !== "string";
+            return `
+              <label class="option">
+                <input type="radio" name="pregunta-quiz-${index + 1}" value="${choice}" required ${formula ? 'aria-label="' + option.label + '"' : ""}>
+                <span class="option-face" ${formula ? 'aria-hidden="true"' : ""}>${formula ? option.html : option}</span>
+              </label>`;
+          }).join("");
+          return `
+            <div class="quiz-question">
+              <div class="reaction quiz-reaction" role="math" aria-label="${left} producen ${right}">
+                <span class="reaction-side">${left}</span><span class="reaction-arrow">→</span><span class="reaction-side">${right}</span>
+              </div>
+              <fieldset>
+                <legend>${index + 1}. ${prompt}</legend>
+                <div class="quiz-options ${typeof options[0] === "string" ? "" : "quiz-math-options"}">${optionMarkup}</div>
+              </fieldset>
+            </div>`;
+        }).join("");
+        const fieldsets = Array.from(container.querySelectorAll("fieldset"));
+
+        function readAttempt() {
+          const stored = window.localStorage.getItem(storageKey);
+          if (stored === null) return null;
+          const record = JSON.parse(stored);
+          const validNames = Array.isArray(record?.names) && record.names.length === nameInputs.length &&
+            record.names.every(name => typeof name === "string" && name.trim());
+          const validAnswers = Array.isArray(record?.answers) && record.answers.length === questions.length &&
+            record.answers.every((choice, i) => Number.isInteger(choice) && choice >= 0 && choice < questions[i].options.length);
+          if (!validNames || !validAnswers) throw new Error("Registro de quiz incompleto");
+          return record;
+        }
+
+        function displayAttempt(record, focus = false) {
+          const correct = record.answers.filter((choice, i) => choice === questions[i].correct).length;
+          const grade = gradeFormat.format(10 * correct / questions.length);
+          document.getElementById("pareja-quiz").textContent = record.names.join(" · ");
+          document.getElementById("comprobante-quiz").textContent = correct + " de " + questions.length + " respuestas correctas";
+          document.getElementById("nota-quiz").textContent = grade + " de 10";
+          delivered = true;
+          form.hidden = true;
+          result.hidden = false;
+          if (focus) result.focus();
+        }
+
+        function restoreAttempt() {
+          if (delivered) return;
+          try {
+            const record = readAttempt();
+            if (record) displayAttempt(record);
+          } catch {
+            setFeedback(feedback, "bad", "Para consultar o guardar el intento, abran el HTML en un navegador con almacenamiento local habilitado.");
+          }
+        }
+
+        async function saveAttempt(record) {
+          let started = false;
+          const save = () => {
+            started = true;
+            const previous = readAttempt();
+            if (previous) return previous;
+            window.localStorage.setItem(storageKey, JSON.stringify(record));
+            return record;
+          };
+          const locks = window.navigator.locks;
+          if (typeof locks?.request === "function") {
+            try {
+              return await locks.request(storageKey, save);
+            } catch (error) {
+              if (started) throw error;
+            }
+          }
+          return save();
+        }
+
+        nameInputs.forEach(input => input.addEventListener("input", () => input.setCustomValidity("")));
+        form.addEventListener("submit", async event => {
+          event.preventDefault();
+          if (delivered || saving) return;
+
+          const names = nameInputs.map(input => input.value.trim().replace(/\s+/g, " "));
+          const missingName = names.indexOf("");
+          if (missingName !== -1) {
+            nameInputs[missingName].setCustomValidity("Escriban el nombre y apellido de esta integrante.");
+            nameInputs[missingName].reportValidity();
+            return;
+          }
+          const answers = fieldsets.map(fieldset => {
+            const selected = fieldset.querySelector(":checked");
+            return selected ? Number(selected.value) : -1;
+          });
+          const missingAnswer = answers.indexOf(-1);
+          if (missingAnswer !== -1) {
+            setFeedback(feedback, "bad", "Respondan las tres preguntas antes de entregar.");
+            fieldsets[missingAnswer].querySelector("input").focus();
+            return;
+          }
+
+          saving = true;
+          submit.disabled = true;
+          try {
+            displayAttempt(await saveAttempt({ names, answers }), true);
+          } catch {
+            setFeedback(feedback, "bad", "El intento requiere un navegador con almacenamiento local habilitado. Revisen la configuración y vuelvan a entregar.");
+          } finally {
+            saving = false;
+            submit.disabled = delivered;
+          }
+        });
+
+        window.addEventListener("storage", event => {
+          if (event.key === storageKey) restoreAttempt();
+        });
+        restoreAttempt();
+        submit.disabled = delivered;
+      }
+
+      const header = document.getElementById("barra");
+      const navLinks = Array.from(header.querySelectorAll("nav a"));
+      const sections = navLinks.map(link => document.querySelector(link.hash));
+      let navFrame = 0;
+
+      function highlightSection() {
+        let active = 0;
+        const headerBottom = header.getBoundingClientRect().bottom;
+        sections.forEach((section, index) => {
+          if (section.getBoundingClientRect().top <= headerBottom + 48) active = index;
+        });
+        if (window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+          active = sections.length - 1;
+        }
+        navLinks.forEach((link, index) => {
+          if (index === active) link.setAttribute("aria-current", "location");
+          else link.removeAttribute("aria-current");
+        });
+        navFrame = 0;
+      }
+
+      function measureLayout() {
+        const offset = Math.round(header.getBoundingClientRect().height) + 12;
+        document.documentElement.style.setProperty("--anchor-offset", offset + "px");
+        resizeGraph();
+        highlightSection();
+      }
+
+      window.addEventListener("scroll", () => {
+        if (!navFrame) navFrame = requestAnimationFrame(highlightSection);
+      }, { passive: true });
+      window.addEventListener("resize", measureLayout);
+      if ("ResizeObserver" in window) {
+        const observer = new ResizeObserver(measureLayout);
+        observer.observe(svg);
+        observer.observe(header);
+      }
+
+      readProgress();
+      initializeQuiz();
+      measureLayout();
+    })();
+  </script>
+</body>
+</html>
