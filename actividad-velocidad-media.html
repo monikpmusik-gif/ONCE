@@ -577,6 +577,17 @@
     .mission-action { display: grid; gap: .65rem; justify-items: start; margin-top: auto; width: 100%; }
     .storage-notice { margin-top: .8rem; color: var(--muted); font-size: .86rem; }
     .quiz-card { padding: clamp(.9rem, 2.5vw, 1.75rem); }
+    .quiz-version {
+      display: inline-block;
+      padding: .3rem .66rem;
+      border-radius: .55rem;
+      background: var(--teal-soft);
+      color: var(--deep);
+      font-size: .89rem;
+      font-weight: 740;
+    }
+    .quiz-version:empty { display: none; }
+    .quiz-rule { margin: .65rem 0 1rem; }
     .quiz-card fieldset { margin: 0; padding: 0; border: 0; }
     .quiz-card legend { margin-bottom: .55rem; padding: 0; font-weight: 735; }
     .quiz-names {
@@ -971,6 +982,8 @@
       </div>
       <div class="card quiz-card">
         <form id="formulario-quiz" aria-describedby="regla-quiz" autocomplete="off">
+          <p class="quiz-version" id="version-quiz" role="status"></p>
+          <p class="sign-note quiz-rule" id="regla-quiz"><strong>Entrega única por navegador.</strong> Si salen de la sección o de la pestaña antes de entregar, al regresar se abrirá otra versión y deberán marcar sus respuestas de nuevo.</p>
           <fieldset>
             <legend>Integrantes</legend>
             <div class="quiz-names">
@@ -985,7 +998,6 @@
             </div>
           </fieldset>
           <div class="quiz-questions" id="preguntas-quiz"></div>
-          <p class="sign-note" id="regla-quiz"><strong>Entrega única.</strong> Revisen los nombres y las respuestas. Al entregar, el intento queda cerrado en este navegador.</p>
           <div class="form-action quiz-actions">
             <button class="button" id="entregar-quiz" type="submit" disabled>Entregar quiz</button>
             <p class="form-summary feedback" id="aviso-quiz" role="status" aria-live="polite"></p>
@@ -1514,92 +1526,149 @@
       }
 
       function initializeQuiz() {
-        const vm = '<span>V<sub>M</sub></span>';
-        const co2 = rateTerm("CO₂");
-        const co2Rate = "Velocidad de aparición de CO₂";
-        const questions = [
-          {
-            prompt: "Al consumirse el H₂, ¿qué expresión representa la velocidad media de la reacción a partir de su cambio de concentración?",
-            options: [
-              quizEquation(vm, "Velocidad media", "+", 1, 3, "H₂"),
-              quizEquation(vm, "Velocidad media", "−", 1, 3, "H₂"),
-              quizEquation(vm, "Velocidad media", "−", 1, 2, "H₂")
-            ],
-            correct: 1
-          },
-          {
-            prompt: "Una pareja usa el SO₂ que se consume y otra usa el SO₃ que se forma. ¿Qué decisión hace equivalentes sus planteamientos de velocidad media para el mismo intervalo?",
-            options: [
-              "Usar el mismo signo y dividir ambos términos entre 2.",
-              "Usar signos opuestos y dividir solo el término del SO₂ entre 2.",
-              "Usar signos opuestos y dividir ambos términos entre 2."
-            ],
-            correct: 2
-          },
-          {
-            prompt: "¿Cómo queda despejada la velocidad de aparición de CO₂ a partir del cambio de concentración del O₂ que se consume?",
-            options: [
-              quizEquation(co2, co2Rate, "−", 3, 5, "O₂"),
-              quizEquation(co2, co2Rate, "−", 5, 3, "O₂"),
-              quizEquation(co2, co2Rate, "+", 3, 5, "O₂")
-            ],
-            correct: 0
-          }
-        ];
+        function rateQuestion(species, change, factors, correct) {
+          return {
+            prompt: `Al ${change} el ${species}, ¿qué expresión representa la velocidad media de la reacción a partir de su cambio de concentración?`,
+            options: factors.map(([sign, divisor]) =>
+              quizEquation('<span>V<sub>M</sub></span>', "Velocidad media", sign, 1, divisor, species)),
+            correct
+          };
+        }
+
+        function rearrangementQuestion(prompt, target, reference, factors, correct) {
+          return {
+            prompt,
+            options: factors.map(([sign, top, bottom]) => quizEquation(
+              rateTerm(target), "Cambio de concentración de " + target + " sobre delta t",
+              sign, top, bottom, reference
+            )),
+            correct
+          };
+        }
+
+        const comparison = {
+          prompt: "Una pareja usa el SO₂ que se consume y otra usa el SO₃ que se forma. ¿Qué decisión hace equivalentes sus planteamientos de velocidad media para el mismo intervalo?",
+          options: [
+            "Usar el mismo signo y dividir ambos términos entre 2.",
+            "Usar signos opuestos y dividir solo el término del SO₂ entre 2.",
+            "Usar signos opuestos y dividir ambos términos entre 2."
+          ],
+          correct: 2
+        };
+
+        const versions = {
+          A: [
+            rateQuestion("H₂", "consumirse", [["+", 3], ["−", 3], ["−", 2]], 1),
+            comparison,
+            rearrangementQuestion(
+              "¿Cómo queda despejada la velocidad de aparición de CO₂ a partir del cambio de concentración del O₂ que se consume?",
+              "CO₂", "O₂", [["−", 3, 5], ["−", 5, 3], ["+", 3, 5]], 0
+            )
+          ],
+          B: [
+            rateQuestion("N₂", "consumirse", [["−", 1], ["+", 1], ["−", 3]], 0),
+            comparison,
+            rearrangementQuestion(
+              "¿Cómo queda despejada la velocidad de aparición de H₂O a partir del cambio de concentración del C₃H₈ que se consume?",
+              "H₂O", "C₃H₈", [["−", 1, 4], ["+", 4, 1], ["−", 4, 1]], 2
+            )
+          ],
+          C: [
+            rateQuestion("NH₃", "formarse", [["−", 2], ["+", 3], ["+", 2]], 2),
+            comparison,
+            rearrangementQuestion(
+              "¿Cómo se expresa el cambio de concentración del C₃H₈ por unidad de tiempo a partir del cambio de concentración del O₂ en el mismo intervalo?",
+              "C₃H₈", "O₂", [["−", 1, 5], ["+", 1, 5], ["+", 5, 1]], 1
+            )
+          ]
+        };
+        const versionIds = Object.keys(versions);
+        const section = document.getElementById("quiz");
+        const toolbar = document.getElementById("barra");
         const form = document.getElementById("formulario-quiz");
         const container = document.getElementById("preguntas-quiz");
+        const versionLabel = document.getElementById("version-quiz");
         const nameInputs = [document.getElementById("integrante-1"), document.getElementById("integrante-2")];
         const submit = document.getElementById("entregar-quiz");
         const feedback = document.getElementById("aviso-quiz");
         const result = document.getElementById("resultado-quiz");
         const storageKey = "santamaria.velocidad-media.quiz.v1";
+        const nextVersionKey = storageKey + ".siguiente";
         const gradeFormat = new Intl.NumberFormat("es-CO", { maximumFractionDigits: 2 });
         let delivered = false;
         let saving = false;
+        let quizInView = false;
+        let currentVersion = null;
+        let nextVersionIndex = 0;
+        let fieldsets = [];
+        let viewFrame = 0;
 
-        container.innerHTML = questions.map(({ prompt, options }, index) => {
-          const left = sideText(exercises[index].reactants);
-          const right = sideText(exercises[index].products);
-          const optionMarkup = options.map((option, choice) => {
-            const formula = typeof option !== "string";
+        function renderQuestions(version) {
+          container.innerHTML = versions[version].map(({ prompt, options }, index) => {
+            const left = sideText(exercises[index].reactants);
+            const right = sideText(exercises[index].products);
+            const optionMarkup = options.map((option, choice) => {
+              const formula = typeof option !== "string";
+              return `
+                <label class="option">
+                  <input type="radio" name="pregunta-quiz-${version}-${index + 1}" value="${choice}" required ${formula ? 'aria-label="' + option.label + '"' : ""}>
+                  <span class="option-face" ${formula ? 'aria-hidden="true"' : ""}>${formula ? option.html : option}</span>
+                </label>`;
+            }).join("");
             return `
-              <label class="option">
-                <input type="radio" name="pregunta-quiz-${index + 1}" value="${choice}" required ${formula ? 'aria-label="' + option.label + '"' : ""}>
-                <span class="option-face" ${formula ? 'aria-hidden="true"' : ""}>${formula ? option.html : option}</span>
-              </label>`;
+              <div class="quiz-question">
+                <div class="reaction quiz-reaction" role="math" aria-label="${left} producen ${right}">
+                  <span class="reaction-side">${left}</span><span class="reaction-arrow">→</span><span class="reaction-side">${right}</span>
+                </div>
+                <fieldset>
+                  <legend>${index + 1}. ${prompt}</legend>
+                  <div class="quiz-options ${typeof options[0] === "string" ? "" : "quiz-math-options"}">${optionMarkup}</div>
+                </fieldset>
+              </div>`;
           }).join("");
-          return `
-            <div class="quiz-question">
-              <div class="reaction quiz-reaction" role="math" aria-label="${left} producen ${right}">
-                <span class="reaction-side">${left}</span><span class="reaction-arrow">→</span><span class="reaction-side">${right}</span>
-              </div>
-              <fieldset>
-                <legend>${index + 1}. ${prompt}</legend>
-                <div class="quiz-options ${typeof options[0] === "string" ? "" : "quiz-math-options"}">${optionMarkup}</div>
-              </fieldset>
-            </div>`;
-        }).join("");
-        const fieldsets = Array.from(container.querySelectorAll("fieldset"));
+          fieldsets = Array.from(container.querySelectorAll("fieldset"));
+          versionLabel.textContent = "Versión " + version;
+        }
+
+        function claimVersion() {
+          let index = nextVersionIndex;
+          try {
+            const savedIndex = versionIds.indexOf(window.localStorage.getItem(nextVersionKey));
+            if (savedIndex !== -1 && versionIds[savedIndex] !== currentVersion) index = savedIndex;
+            // Registrar la siguiente versión al abrir el quiz, incluso si la pestaña se cierra sin avisar.
+            window.localStorage.setItem(nextVersionKey, versionIds[(index + 1) % versionIds.length]);
+          } catch {
+            setFeedback(feedback, "bad", "Para que la versión cambie al cerrar y volver a abrir el archivo, habiliten el almacenamiento local del navegador.");
+          }
+          nextVersionIndex = (index + 1) % versionIds.length;
+          return versionIds[index];
+        }
 
         function readAttempt() {
           const stored = window.localStorage.getItem(storageKey);
           if (stored === null) return null;
           const record = JSON.parse(stored);
+          const version = record?.version ?? "A";
+          const questions = versions[version];
           const validNames = Array.isArray(record?.names) && record.names.length === nameInputs.length &&
             record.names.every(name => typeof name === "string" && name.trim());
-          const validAnswers = Array.isArray(record?.answers) && record.answers.length === questions.length &&
+          const validAnswers = versionIds.includes(version) && Array.isArray(record?.answers) &&
+            record.answers.length === questions.length &&
             record.answers.every((choice, i) => Number.isInteger(choice) && choice >= 0 && choice < questions[i].options.length);
           if (!validNames || !validAnswers) throw new Error("Registro de quiz incompleto");
-          return record;
+          return { ...record, version };
         }
 
         function displayAttempt(record, focus = false) {
+          const questions = versions[record.version];
           const correct = record.answers.filter((choice, i) => choice === questions[i].correct).length;
           const grade = gradeFormat.format(10 * correct / questions.length);
           document.getElementById("pareja-quiz").textContent = record.names.join(" · ");
-          document.getElementById("comprobante-quiz").textContent = correct + " de " + questions.length + " respuestas correctas";
+          document.getElementById("comprobante-quiz").textContent =
+            "Versión " + record.version + " · " + correct + " de " + questions.length + " respuestas correctas";
           document.getElementById("nota-quiz").textContent = grade + " de 10";
           delivered = true;
+          submit.disabled = true;
           form.hidden = true;
           result.hidden = false;
           if (focus) result.focus();
@@ -1613,6 +1682,40 @@
           } catch {
             setFeedback(feedback, "bad", "Para consultar o guardar el intento, abran el HTML en un navegador con almacenamiento local habilitado.");
           }
+        }
+
+        function leaveQuizView() {
+          quizInView = false;
+          submit.disabled = true;
+        }
+
+        function syncQuizView() {
+          if (delivered) return;
+          const bounds = section.getBoundingClientRect();
+          const visibleTop = Math.max(0, toolbar.getBoundingClientRect().bottom);
+          const appears = !document.hidden && bounds.top < window.innerHeight - 48 &&
+            bounds.bottom > visibleTop;
+          if (!appears) {
+            leaveQuizView();
+            return;
+          }
+          if (quizInView || saving) return;
+
+          quizInView = true;
+          setFeedback(feedback, "", "");
+          restoreAttempt();
+          if (delivered) return;
+          currentVersion = claimVersion();
+          renderQuestions(currentVersion);
+          submit.disabled = false;
+        }
+
+        function scheduleQuizViewCheck() {
+          if (delivered || viewFrame) return;
+          viewFrame = requestAnimationFrame(() => {
+            viewFrame = 0;
+            syncQuizView();
+          });
         }
 
         async function saveAttempt(record) {
@@ -1638,7 +1741,7 @@
         nameInputs.forEach(input => input.addEventListener("input", () => input.setCustomValidity("")));
         form.addEventListener("submit", async event => {
           event.preventDefault();
-          if (delivered || saving) return;
+          if (delivered || saving || !quizInView || !currentVersion) return;
 
           const names = nameInputs.map(input => input.value.trim().replace(/\s+/g, " "));
           const missingName = names.indexOf("");
@@ -1661,20 +1764,30 @@
           saving = true;
           submit.disabled = true;
           try {
-            displayAttempt(await saveAttempt({ names, answers }), true);
+            displayAttempt(await saveAttempt({ names, answers, version: currentVersion }), true);
           } catch {
             setFeedback(feedback, "bad", "El intento requiere un navegador con almacenamiento local habilitado. Revisen la configuración y vuelvan a entregar.");
           } finally {
             saving = false;
-            submit.disabled = delivered;
+            submit.disabled = delivered || !quizInView;
+            syncQuizView();
           }
         });
 
         window.addEventListener("storage", event => {
           if (event.key === storageKey) restoreAttempt();
         });
+        window.addEventListener("scroll", scheduleQuizViewCheck, { passive: true });
+        window.addEventListener("resize", scheduleQuizViewCheck);
+        window.addEventListener("hashchange", () => {
+          if (window.location.hash === "#quiz") syncQuizView();
+          else leaveQuizView();
+        });
+        window.addEventListener("pagehide", leaveQuizView);
+        window.addEventListener("pageshow", syncQuizView);
+        document.addEventListener("visibilitychange", syncQuizView);
         restoreAttempt();
-        submit.disabled = delivered;
+        syncQuizView();
       }
 
       const header = document.getElementById("barra");
