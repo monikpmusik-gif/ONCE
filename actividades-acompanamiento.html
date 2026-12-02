@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Actividades de acompañamiento | Química 11°</title>
+<style>
+:root{--primary:#0f6b78;--deep:#123742;--accent:#f2b84b;--ink:#18383f;--muted:#49616a;--line:#c9dfe0;--paper:#fff;--wash:#f1f8f7;--shadow:0 8px 25px #153f4620}
+*{box-sizing:border-box} body{margin:0;background:var(--wash);color:var(--ink);font:1rem/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{width:min(1040px,calc(100% - 2rem));margin:auto}
+header{background:linear-gradient(122deg,#123742,#0f6b78);color:#fff;padding:2.25rem 0 2.5rem;border-top:7px solid var(--accent)}
+.brand{font-weight:800;letter-spacing:.12em;font-size:.79rem;text-transform:uppercase;color:#dcf7f4}
+h1,h2,h3,p{margin:0 0 .65rem} h1{font-size:clamp(2rem,5vw,3.6rem);line-height:1.05;margin:.85rem 0}h2{font-size:clamp(1.5rem,4vw,2.25rem);line-height:1.15}h3{font-size:1.14rem;line-height:1.25}
+header p{color:#e0f5f4} header .meta{font-size:.88rem;margin:0} .hero{display:flex;align-items:center;justify-content:space-between;gap:1rem}.hero svg{width:156px;max-width:23%;height:auto;flex:none}
+nav{position:sticky;top:0;z-index:4;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 3px 13px #12374210}.nav-inner{display:flex;gap:.4rem;flex-wrap:wrap;padding:.55rem 0}
+button,input,textarea,select{font:inherit}button{cursor:pointer;min-height:44px;padding:.55rem .88rem;font-weight:680;border:1px solid var(--line);border-radius:.65rem;background:#fff;color:var(--deep)}button:hover{background:#e5f4f2}button:disabled{cursor:default;opacity:.65}button[aria-current=page],.primary{background:var(--primary);border-color:var(--primary);color:#fff}button[aria-current=page]:hover,.primary:hover{background:#08515d}.amber{background:var(--accent);border-color:#c98b26;color:#243338}.amber:hover{background:#ffd185}.small-button{font-size:.88rem}
+:focus-visible{outline:3px solid #ac5803;outline-offset:3px}main{padding:1.35rem 0 2.5rem;min-height:55vh}footer{border-top:1px solid var(--line);padding:1.15rem 0;color:var(--muted);font-size:.9rem}
+.card{padding:clamp(1rem,3vw,1.65rem);border:1px solid var(--line);border-radius:1rem;background:var(--paper);box-shadow:var(--shadow);margin:0 0 1rem;min-width:0}.intro{border-top:4px solid var(--primary)}.kicker{color:var(--primary);text-transform:uppercase;font-weight:800;letter-spacing:.09em;font-size:.79rem;margin-bottom:.4rem}.muted,small{color:var(--muted)}.callout{background:var(--wash);border-left:4px solid var(--accent);padding:.7rem .9rem;margin:.8rem 0;border-radius:0 .55rem .55rem 0}.flex{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center}.split{justify-content:space-between}.tiles,.fields,.comic{display:grid;gap:.8rem;grid-template-columns:repeat(3,minmax(0,1fr))}.tiles .card{display:flex;flex-direction:column;align-items:flex-start;margin:0}.tiles button{margin-top:auto}.tiles p{margin-bottom:1rem}
+label.field{display:block;font-weight:700;margin:.65rem 0 .3rem;min-width:0}input,textarea,select{display:block;width:100%;min-height:44px;padding:.5rem .62rem;color:var(--ink);background:#fcfefe;border:1px solid #9bb9bc;border-radius:.52rem;margin-top:.22rem;font-weight:400}textarea{min-height:86px;resize:vertical}.fields label{margin-top:.2rem}
+.task-title{display:flex;align-items:center;gap:.65rem;margin-bottom:.55rem}.task-title h3{margin:0}.num{display:grid;place-items:center;border-radius:.52rem;background:#dff2ef;color:#124a51;width:2.15rem;height:2.15rem;flex:none;font-weight:800}.done{margin-left:auto;font-size:.76rem;color:var(--muted);white-space:nowrap}.done.yes{color:#17684c;font-weight:800}
+progress{display:block;width:100%;height:.7rem;accent-color:var(--primary);margin:.6rem 0}.table-wrap{overflow:auto;margin:.65rem 0}table{width:100%;border-collapse:collapse}th,td{border:1px solid var(--line);padding:.5rem .65rem;text-align:left}th{background:#e4f3f2}caption{text-align:left;font-weight:750;margin-bottom:.4rem}summary{cursor:pointer;color:var(--primary);font-weight:750;padding:.35rem 0}
+.ws{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));width:min(100%,616px);gap:2px;margin:.7rem 0}.ws button{padding:0;min-height:0;aspect-ratio:1;border-radius:.24rem;font-size:clamp(.72rem,2.8vw,1rem);line-height:1;font-weight:750;touch-action:manipulation}.ws button.found{background:#d4efe6;border-color:#6ca994;color:#114c36}.ws button.start{background:#ffdd95;border-color:#a14c00}.word{border-radius:1rem;background:#eef3f3;padding:.2rem .55rem;font-size:.84rem}.word.found{background:#d4efe6;font-weight:800}
+.feedback{min-height:1.55rem;margin:.4rem 0 0;font-weight:650}.feedback[data-type=ok]{color:#166345}.feedback[data-type=retry]{color:#963b13}.chart{display:block;width:min(100%,640px);height:auto;background:#f8fcfc;border:1px solid var(--line);border-radius:.65rem;margin:.8rem 0}.chart text{fill:var(--ink);font:16px system-ui,sans-serif}.gridline{stroke:#cbdedf;stroke-width:1}.axis{stroke:var(--deep);stroke-width:2}.graph-fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;max-width:640px}.draw{width:100%;height:auto;background:#fafefe;border:1px solid #9bb9bc;border-radius:.55rem;display:block;touch-action:none}.scene{min-width:0;border:1px solid var(--line);padding:.65rem;border-radius:.7rem}.scene h4{margin:.1rem 0 .45rem}.scene textarea{min-height:65px}.round{padding:.7rem;margin:.65rem 0;border:1px solid var(--line);border-radius:.7rem}.round legend{font-weight:800;padding:0 .3rem}.clock{min-width:5ch;font-variant-numeric:tabular-nums;font-size:1.3rem;font-weight:800}.checkrow{font-size:.9rem;display:flex;align-items:center;gap:.4rem}.checkrow input{width:1.2rem;min-height:1.2rem;margin:0;accent-color:var(--primary)}.result-answer{white-space:pre-wrap;overflow-wrap:anywhere;margin:.2rem 0 .8rem}.result-item{border-top:1px solid var(--line);padding:.7rem 0}.result-item h3{margin-bottom:.35rem}.report-comic{display:flex;flex-wrap:wrap;gap:.45rem}.report-comic svg{width: min(100%, 190px);height:auto;border:1px solid var(--line)}.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:.5rem;background:white;padding:.5rem;z-index:6}.toast{position:fixed;z-index:9;bottom:1rem;left:50%;transform:translateX(-50%);max-width:calc(100vw - 2rem);width:max-content;background:var(--deep);color:white;padding:.65rem 1rem;border-radius:.65rem;box-shadow:var(--shadow)}[hidden]{display:none!important} .print-only{display:none}
+.hero > div{min-width:0}
+.hero .cover-art{width:min(38%,360px);max-width:none}
+.view-title{color:var(--deep);font-size:clamp(1.6rem,4.5vw,2.55rem);line-height:1.12;margin:0 0 .75rem}
+.tile-heading{display:grid;grid-template-columns:minmax(0,1fr) clamp(4.3rem,8vw,6.75rem);align-items:center;gap:.55rem;width:100%;margin-bottom:.65rem}
+.tile-heading h3{margin:0}
+.tiles .tile-heading .kicker{margin-bottom:.35rem}
+.tile-art{display:block;width:100%;height:auto;border-radius:.65rem}
+@media(max-width:740px){.tile-heading{grid-template-columns:minmax(0,1fr) clamp(5.5rem,24vw,7.5rem)}}
+.tiles .card > label{display:block;width:100%}
+.tiles button{min-width:8rem}
+.ws-scroll{overflow-x:auto;max-width:100%;padding-inline:3px;margin-inline:-3px;overscroll-behavior-inline:contain}
+.ws button:focus-visible{outline-offset:-2px}
+.ws-zoom{display:none}
+.round{min-inline-size:0}
+.nav-inner button,.small-button,input,select,textarea{min-height:44px}
+.return-to-once {
+ display:inline-flex;
+ align-items:center;
+ min-height:44px;
+ padding:.45rem .75rem;
+ border:1px solid var(--line);
+ border-radius:.65rem;
+ color:var(--primary);
+ font-weight:700;
+ text-decoration:none;
+}
+.return-to-once:hover { background:#e5f4f2; }
+button,.return-to-once{touch-action:manipulation}
+.fields>*{min-width:0}
+input,select,textarea{min-width:0;max-width:100%}
+.tile-heading h3{overflow-wrap:break-word}
+@media(max-width:740px){
+ .tiles,.comic{grid-template-columns:1fr}
+ .fields{grid-template-columns:1fr}
+ .graph-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .nav-inner button{padding:.45rem .65rem;font-size:.9rem}
+ .ws{gap:1px}.ws-zoom{display:inline-block}
+ .ws-scroll.large .ws{width:630px}
+ .ws-scroll.large .ws button{font-size:1rem}
+ .task-title{gap:.4rem}
+ .done{white-space:normal;text-align:right}
+}
+@media(max-width:520px){
+ header{padding:1.25rem 0 1.35rem}
+ .hero{align-items:flex-start;flex-direction:column;gap:.85rem}
+ .hero .cover-art{width:min(64%,240px);align-self:flex-end}
+ h1{font-size:clamp(1.8rem,7.7vw,2.6rem)}
+ .tiles button{width:100%}
+ .wrap{width:calc(100% - 1.25rem)}
+ .round{padding:.55rem}
+}
+@media print{body{background:white;color:#000;font-size:10.5pt}header,nav,footer,.no-print,.toast{display:none!important}.wrap{width:100%}main{padding:0}.print-only{display:block}.card{border:0;box-shadow:none;padding:0}.result-item{break-inside:avoid}.result-section+ .result-section{break-before:page}}
+</style>
+</head>
+<body>
+<a class="skip" href="#app">Saltar al contenido</a>
+<header id="menu-hero"><div class="wrap hero"><div>
+<div class="brand">Colegio Santa María</div><h1>Actividades de acompañamiento</h1>
+<p class="meta">Grado 11° · Departamento de Química · Docente Mónica Pérez</p>
+</div>
+<svg class="cover-art" viewBox="0 0 360 216" role="img" aria-labelledby="cover-caption">
+ <title id="cover-caption">Matraz de laboratorio, modelo molecular y perfil de energía</title>
+ <defs>
+  <linearGradient id="panel" x2="1" y2="1"><stop stop-color="#2295a1"/><stop offset="1" stop-color="#15535e"/></linearGradient>
+  <linearGradient id="liquid" x2="0" y2="1"><stop stop-color="#7df0d5"/><stop offset="1" stop-color="#20a9bc"/></linearGradient>
+  <pattern id="paper-grid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0v16" fill="none" stroke="#c3f0ec" stroke-opacity=".2"/></pattern>
+  <clipPath id="flask-mask"><path d="M151 39h46v46l37 70q12 23-12 23h-98q-24 0-12-23l39-70Z"/></clipPath>
+ </defs>
+ <rect x="6" y="6" width="348" height="204" rx="28" fill="url(#panel)" stroke="#9ce2dd" stroke-opacity=".45"/>
+ <rect x="16" y="16" width="328" height="184" rx="21" fill="url(#paper-grid)"/>
+ <path d="M30 181h300" stroke="#d4f8f3" stroke-opacity=".4" stroke-width="2" stroke-linecap="round"/>
+ <g transform="translate(30 45)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="m9 52 28-27 35 13m-35-13 16-19M37 25l7 42" stroke="#c5f5f0" stroke-width="4"/>
+  <g stroke="#153b44" stroke-width="2"><circle cx="9" cy="52" r="8" fill="#6edbcc"/><circle cx="37" cy="25" r="12" fill="#f2b84b"/><circle cx="72" cy="38" r="9" fill="#c5f5f0"/><circle cx="53" cy="6" r="6" fill="#c5f5f0"/><circle cx="44" cy="67" r="7" fill="#9fd5fa"/></g>
+ </g>
+ <path d="M151 39h46v46l37 70q12 23-12 23h-98q-24 0-12-23l39-70Z" fill="#d5fcf5" fill-opacity=".21"/>
+ <path d="M98 137q24-18 66-6t77-6v60H98Z" clip-path="url(#flask-mask)" fill="url(#liquid)"/>
+ <g fill="none" stroke="#d5fcf5" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M151 39v46l-39 70q-12 23 12 23h98q24 0 12-23l-37-70V39M143 39h62"/><path d="M207 116h-11m18 15h-14m22 15h-11"/></g>
+ <g fill="#f2b84b"><circle cx="151" cy="149" r="4"/><circle cx="175" cy="160" r="5"/><circle cx="183" cy="139" r="3"/><circle cx="172" cy="112" r="4"/><circle cx="180" cy="94" r="2.5"/></g>
+ <g transform="translate(253 70)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M0 0v80h74" stroke="#ceefec" stroke-width="2.5"/><path d="M5 57h11c13 0 12-35 26-35s18 45 32 45" stroke="#f2b84b" stroke-width="4"/><path d="M5 57h11c13 0 12-18 26-18s18 28 32 28" stroke="#a2f0e1" stroke-width="2.5" stroke-dasharray="4 5"/>
+ </g>
+</svg></div></header>
+<nav aria-label="Navegación de actividades"><div class="wrap nav-inner">
+<button data-view="home">Menú de actividades</button><button data-view="results">Mis resultados</button>
+<a class="return-to-once" href="index.html#acompanamiento">Volver al menú de ONCE</a>
+</div></nav>
+<main id="app" tabindex="-1" class="wrap"></main>
+<footer><div class="wrap">Química 11° · Colegio Santa María <span id="storage-note"></span></div></footer>
+<div id="toast" class="toast" role="status" hidden></div>
+<input id="import-file" type="file" accept=".json,application/json" hidden aria-label="Cargar archivo de respaldo">
+<noscript><p class="wrap">Activa JavaScript en tu navegador para resolver y guardar las actividades.</p></noscript>
+<script>
+'use strict';
+const titles = {
+ a:['Cinética química','Sopa de letras, gráfica y cómic','Busquen en parejas y alternen los roles de lectora y verificadora. Cada estudiante registra sus respuestas.'],
+ b:['Escape del laboratorio','Perfil energético y cuatro candados','En equipos de tres, roten los roles de lectora, calculista y verificadora. Cada estudiante registra sus procedimientos y explica al menos un candado.'],
+ c:['Química orgánica','Moléculas, rondas STOP y adivinanzas','Jueguen en equipos de tres y registren sus respuestas individualmente.']
+};
+const config = {a:[],b:[],c:[]};
+const fieldLabels = {name:'Nombre de la estudiante',course:'Curso',date:'Fecha'};
+const app = document.querySelector('#app');
+const cover = document.querySelector('#menu-hero');
+const key = 'santa-maria-quimica-11-repaso-v1';
+let state = {fields:{}, found:[], sketches:{}};
+let view = 'home', startCell = null, focusedCell = 0, toastId, clockId;
+const clocks = {};
+let enlargedGrid = false;
+const get = id => state.fields[id] ?? '';
+const esc = value => String(value).replace(/[&<>"']/g, ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const attr = value => esc(value).replace(/\n/g,'&#10;');
+const filled = id => String(get(id)).trim().length>0;
+const norm = value => String(value).trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[₀₁₂₃₄₅₆₇₈₉]/g,ch=>'₀₁₂₃₄₅₆₇₈₉'.indexOf(ch)).replace(/[−–—]/g,'-').replace(/\s+/g,'');
+const numeric = value => String(value).trim() && Number(String(value).trim().replace('−','-').replace(',','.'));
+const status = document.querySelector('#storage-note');
+function save(){
+ try{localStorage.setItem(key,JSON.stringify(state)); status.textContent='· Avance guardado en este navegador';}
+ catch{status.textContent='· Guardado local no disponible. Descarga un respaldo para continuar.';}
+}
+function say(message){
+ const box=document.querySelector('#toast');
+ clearTimeout(toastId);box.textContent=message;box.hidden=false;
+ toastId=setTimeout(()=>box.hidden=true,4000);
+}
+function label(id, title, type='text', choices=[]){
+ fieldLabels[id]=title;
+ const opts=choices.map(v=>'<option'+(get(id)===v?' selected':'')+'>'+esc(v)+'</option>').join('');
+ let input;
+ if(type==='select')input='<select data-field="'+id+'"><option value="">Selecciona</option>'+opts+'</select>';
+ else if(type==='area')input='<textarea data-field="'+id+'" maxlength="3000">'+esc(get(id))+'</textarea>';
+ else input='<input data-field="'+id+'" type="'+type+'" '+(type==='text'?'maxlength="180"':'')+' value="'+attr(get(id))+'">';
+ return '<label class="field">'+esc(title)+input+'</label>';
+}
+function openText(id,title='Tu respuesta'){return label(id,title,'area');}
+function feedback(id){return '<p class="feedback" id="feedback-'+id+'" role="status"></p>';}
+function check(id, caption='Comprobar'){return '<button class="small-button" data-check="'+id+'">'+caption+'</button>'+feedback(id);}
+function add(section,name,prompt,ids,body,validate=null){
+ const id=section+(config[section].length+1);
+ config[section].push({id,name,prompt,ids,body,validate});
+}
+const rows=['LXOVXNZO CVIRGV','HCOLISIONIMWKZ','TMSZJYOXCGRFGA','CHUFPVENERGIAH','ACPHRSTEPKDHMV','TXEDOTXWGRYPML','AIRLAFSWEUEQQU','LFFNXZCBQVTWLG','IVIMJJEIMTHDWI','ZTCSNJMZPWHDQP','ATIOHPFTIEMPOP','DJECHPPSMBTWWR','OAYTEMPERATURA','RYUGNZPKLSFNAH'].map(r=>r.replace(/ /g,''));
+const words = {'TEMPERATURA':[12,3,12,13],'SUPERFICIE':[2,2,11,2],'COLISIÓN':[1,1,1,8],'CATALIZADOR':[3,0,13,0],'TIEMPO':[10,7,10,12],'ENERGÍA':[3,6,3,12]};
+const index=(r,c)=>r*14+c;
+function wordCells([r,c,endR,endC]){
+ const dr=Math.sign(endR-r), dc=Math.sign(endC-c);
+ return Array.from({length:Math.max(Math.abs(endR-r),Math.abs(endC-c))+1},(_,i)=>index(r+i*dr,c+i*dc));
+}
+function wordSearch(){
+ return '<div class="flex" id="word-bank"></div><div class="ws-scroll" id="word-scroll"><div class="ws" aria-label="Sopa de letras de 14 filas y 14 columnas">'+rows.map((row,r)=>[...row].map((ch,c)=>'<button type="button" data-cell="'+index(r,c)+'" tabindex="'+(index(r,c)===focusedCell?0:-1)+'" aria-pressed="false" aria-label="'+ch+', fila '+(r+1)+', columna '+(c+1)+'">'+ch+'</button>').join('')).join('')+'</div></div><div class="flex"><button class="small-button ws-zoom" data-action="zoom-words" aria-controls="word-scroll" aria-pressed="'+enlargedGrid+'">'+(enlargedGrid?'Ajustar cuadrícula':'Ampliar cuadrícula')+'</button><button class="small-button" data-action="cancel-word">Cancelar selección</button></div>'+feedback('a1');
+}
+function paintWords(){
+ const bank=document.querySelector('#word-bank');if(!bank)return;
+ document.querySelector('#word-scroll').classList.toggle('large',enlargedGrid);
+ const cells=new Set(state.found.flatMap(word=>wordCells(words[word])));
+ bank.innerHTML=Object.keys(words).map(word=>'<span class="word '+(state.found.includes(word)?'found':'')+'">'+esc(word)+(state.found.includes(word)?' ✓':'')+'</span>').join('')+'<strong>'+state.found.length+'/6</strong>';
+ app.querySelectorAll('[data-cell]').forEach(button=>{
+  const n=Number(button.dataset.cell);
+  button.classList.toggle('found',cells.has(n));button.classList.toggle('start',n===startCell);
+  button.setAttribute('aria-pressed',String(cells.has(n)||n===startCell));
+ });
+}
+function chooseCell(n){
+ if(startCell===null){startCell=n;paintWords();respond('a1','Ahora toca la letra final.');return;}
+ const first=startCell;startCell=null;
+ const matched=Object.keys(words).find(word=>{
+  const cells=wordCells(words[word]);return (first===cells[0]&&n===cells[cells.length-1])||(n===cells[0]&&first===cells[cells.length-1]);
+ });
+ if(matched&&!state.found.includes(matched)){state.found.push(matched);save();respond('a1',state.found.length===6?'¡Encontraste las seis palabras!':'Encontraste '+matched+'.','ok');}
+ else respond('a1',matched?'Esa palabra ya está marcada.':'Prueba con los extremos de otra palabra.','retry');
+ paintWords();updateProgress();
+}
+const temperatures=[10,20,30,40], times=[0,30,60,90,120,150];
+const graphIds=temperatures.map(t=>'a4t'+t);
+const gridY=t=>226-t*1.22;
+const gridX=i=>123+i*108;
+function graphSvg(interactive=false){
+ const selected=graphIds.map((id,i)=>filled(id)&&times.includes(Number(get(id)))?[gridX(i),gridY(Number(get(id)))]:null);
+ const line=selected.filter(Boolean).map(p=>p.join(',')).join(' ');
+ return '<svg class="chart" viewBox="0 0 550 280" role="img" aria-label="Gráfica de temperatura y tiempo. '+graphIds.map((id,i)=>temperatures[i]+' grados: '+(filled(id)?get(id)+' segundos':'sin punto')).join('. ')+'">'+
+ times.map(t=>'<line class="gridline" x1="69" x2="500" y1="'+gridY(t)+'" y2="'+gridY(t)+'"/><text x="59" y="'+(gridY(t)+5)+'" text-anchor="end">'+t+'</text>').join('')+
+ temperatures.map((t,i)=>'<line class="gridline" x1="'+gridX(i)+'" x2="'+gridX(i)+'" y1="43" y2="226"/><text x="'+gridX(i)+'" y="247" text-anchor="middle">'+t+'</text>').join('')+
+ '<path class="axis" d="M69 43v183h431" fill="none"/><text x="70" y="29">Tiempo (s)</text><text x="286" y="269" text-anchor="middle">Temperatura (°C)</text><polyline points="'+line+'" fill="none" stroke="#0f6b78" stroke-width="3"/>'+
+ selected.map(point=>point?'<circle cx="'+point[0]+'" cy="'+point[1]+'" r="6" fill="#0f6b78"/>':'').join('')+
+ (interactive?temperatures.map((_,i)=>times.map(t=>'<circle data-point="'+graphIds[i]+'" data-time="'+t+'" cx="'+gridX(i)+'" cy="'+gridY(t)+'" r="14" fill="transparent" style="cursor:crosshair"/>').join('')).join(''):'')+'</svg>';
+}
+const profile='<svg class="chart" viewBox="0 0 560 280" role="img" aria-label="Perfil energético con ruta A continua y ruta B discontinua. Los niveles se pueden consultar debajo de la gráfica.">'+
+ [20,40,60,100].map(t=>'<line class="gridline" x1="64" x2="526" y1="'+(218-t*1.58)+'" y2="'+(218-t*1.58)+'"/><text x="54" y="'+(223-t*1.58)+'" text-anchor="end">'+t+'</text>').join('')+
+ '<path class="axis" d="M64 44v174h462" fill="none"/><path d="M64 154.8H125C170 154.8 174 60 264 60S365 186.4 445 186.4H520" fill="none" stroke="#0f6b78" stroke-width="4"/><path d="M64 154.8H125C183 154.8 193 123.2 264 123.2S370 186.4 445 186.4H520" fill="none" stroke="#74498b" stroke-width="4" stroke-dasharray="8 6"/><text x="66" y="27">Entalpía (kJ/mol)</text><text x="165" y="48">Ruta A · continua</text><text x="365" y="112">Ruta B · discontinua</text><text x="74" y="179">Reactivos</text><text x="443" y="209">Productos</text><text x="293" y="248" text-anchor="middle">Avance de la reacción</text></svg>'+
+ '<details><summary>Consultar los niveles en texto</summary><p>Reactivos: 40 kJ/mol. Productos: 20 kJ/mol. Máximo de A: 100 kJ/mol. Máximo de B: 60 kJ/mol.</p></details>';
+const scenes=['a9entera','a9triturada','a9explicacion'];
+const sceneNames=['Pastilla entera','Pastilla triturada','Explicación'];
+function linesFor(id){return (state.sketches[id]||[]).map(line=>'<polyline points="'+line.map(p=>p.join(',')).join(' ')+'" fill="none" stroke="#0f6b78" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>').join('');}
+function sketch(id,interactive=false){
+ return '<svg class="draw" viewBox="0 0 240 130" '+(interactive?'data-draw="'+id+'" ':'')+'role="img" aria-label="Dibujo: '+sceneNames[scenes.indexOf(id)]+'">'+linesFor(id)+'</svg>';
+}
+function equal(id,value){return typeof value==='number'?numeric(get(id))===value:norm(get(id))===norm(value);}
+function verify(entries){return Object.entries(entries).every(([id,value])=>equal(id,value));}
+function speed(prefix,vol,time){
+ return '<p class="callout">Rapidez media de producción de gas = volumen producido ÷ tiempo.</p>'+
+ openText(prefix+'proc','Proceso obligatorio')+'<div class="fields">'+label(prefix+'num','Rapidez media','number')+label(prefix+'unit','Unidad','select',['mL/s','s/mL','mL','s'])+
+ (prefix==='b7'?label('b7d','Tercer dígito','number'):'')+'</div>'+check(prefix);
+}
+add('a','Sopa de letras con sentido','Encuentra las seis palabras. Toca la primera y la última letra de una palabra. Con teclado, usa las flechas y Enter. Busca en horizontal, vertical o diagonal.',[],wordSearch);
+add('a','La palabra se vuelve evidencia','Escoge dos palabras de la sopa. Explica cómo se relaciona cada una con una pastilla efervescente que reacciona en agua.',['a2text'],()=>openText('a2text'));
+add('a','Predice y explica','Con la misma temperatura, masa y cantidad de agua, ¿cuál pastilla reaccionará en menos tiempo? Explica usando la superficie de contacto.',['a3sel','a3text'],()=>label('a3sel','Elección','select',['Entera','Triturada'])+openText('a3text','Explicación')+check('a3'),()=>equal('a3sel','Triturada'));
+add('a','Construye la gráfica','Se usa la misma masa de pastilla entera en 100 mL de agua. Ubica los cuatro puntos y observa la tendencia. Toca una intersección de la gráfica o usa los selectores.',graphIds,()=>'<div class="table-wrap"><table><caption>Datos simulados</caption><tbody><tr><th scope="row">Temperatura (°C)</th><td>10</td><td>20</td><td>30</td><td>40</td></tr><tr><th scope="row">Tiempo (s)</th><td>120</td><td>90</td><td>60</td><td>30</td></tr></tbody></table></div><div id="graph">'+graphSvg(true)+'</div><div class="graph-fields">'+graphIds.map((id,i)=>label(id,temperatures[i]+' °C → tiempo (s)','select',times.map(String))).join('')+'</div>'+check('a4'),()=>verify(Object.fromEntries(graphIds.map((id,i)=>[id,[120,90,60,30][i]]))));
+add('a','Lee entre los datos','¿En qué condición termina más rápido? Compara 10 °C y 40 °C con sus tiempos. Explica por qué un tiempo menor indica mayor rapidez si reacciona la misma cantidad.',['a5text'],()=>openText('a5text'));
+add('a','Un cálculo que permite comparar','Se recogen 60 mL de gas en 30 s. Calcula la rapidez media de producción de gas.',['a6proc','a6num','a6unit'],()=>speed('a6',60,30),()=>verify({a6num:2,a6unit:'mL/s'}));
+add('a','Detecta la comparación injusta','Sara compara una pastilla entera a 10 °C con una triturada a 40 °C y afirma que el cambio se debe solo a la temperatura. ¿Qué dos factores cambió? Diseña una comparación que permita estudiar solo la temperatura.',['a7text'],()=>openText('a7text'));
+add('a','Hipótesis de detective','Plantea una hipótesis sobre el tamaño de los fragmentos y menciona al menos dos condiciones que mantendrías iguales.',['a8si','a8entonces','a8porque','a8control'],()=>'<div class="fields">'+label('a8si','Si…')+label('a8entonces','Entonces…')+label('a8porque','Porque…')+'</div>'+openText('a8control','Condiciones que mantendría iguales'));
+add('a','Diseña un mensaje para el laboratorio','Crea un cómic de tres escenas. Dibuja con el dedo o con el cursor, o describe cada escena por escrito. Incluye partículas y una frase científica. Mantén iguales la masa, el volumen de agua y la temperatura.',scenes,()=>'<div class="comic">'+scenes.map((id,i)=>'<section class="scene"><h4>'+sceneNames[i]+'</h4>'+sketch(id,true)+'<button class="small-button" data-undo="'+id+'">Deshacer trazo</button>'+openText(id,'Descripción de la escena')+'</section>').join('')+'</div>');
+add('a','Ticket de salida individual','Una compañera dice «Si tarda más, es más rápida». Corrige la frase usando un dato de la actividad.',['a10text'],()=>openText('a10text'));
+
+add('b','Lee el perfil energético','El diagrama representa una reacción con dos rutas. Selecciona la de mayor barrera e indica la entalpía de reactivos y productos.',['b1ruta','b1r','b1p'],()=>profile+'<div class="fields">'+label('b1ruta','Mayor barrera','select',['Ruta A','Ruta B'])+label('b1r','Reactivos (kJ/mol)','number')+label('b1p','Productos (kJ/mol)','number')+'</div>'+check('b1'),()=>verify({b1ruta:'Ruta A',b1r:40,b1p:20}));
+add('b','Recupera el balance energético','Calcula ΔH. Incluye el signo y decide si la reacción libera o absorbe energía.',['b2proc','b2num','b2sel'],()=>openText('b2proc','Proceso obligatorio')+'<div class="fields">'+label('b2num','ΔH (kJ/mol)','number')+label('b2sel','Interpretación','select',['Libera energía','Absorbe energía'])+'</div>'+check('b2'),()=>verify({b2num:-20,b2sel:'Libera energía'}));
+function lock(prefix,route,title){
+ return openText(prefix+'proc','Proceso obligatorio')+'<div class="fields">'+label(prefix+'ea','Ea de la ruta '+route+' (kJ/mol)','number')+label(prefix+'d',title,'number')+'</div>'+check(prefix);
+}
+add('b','Primer candado','Calcula la Ea de la ruta A. Divide su valor numérico entre 10 para obtener el primer dígito.',['b3proc','b3ea','b3d'],()=>lock('b3','A','Primer dígito'),()=>verify({b3ea:60,b3d:6}));
+add('b','Un atajo para reaccionar','¿Cuál ruta representa la reacción catalizada? Justifica con la gráfica y explica qué sucede con la energía inicial y final.',['b4ruta','b4text'],()=>label('b4ruta','Ruta catalizada','select',['Ruta A','Ruta B'])+openText('b4text','Justificación')+check('b4'),()=>equal('b4ruta','Ruta B'));
+add('b','Segundo candado','Calcula la Ea de la ruta B. Divide su valor numérico entre 10 para obtener el segundo dígito.',['b5proc','b5ea','b5d'],()=>lock('b5','B','Segundo dígito'),()=>verify({b5ea:20,b5d:2}));
+const assertions=['El catalizador aumenta la energía de los reactivos.','En esta reacción, los productos tienen menor entalpía.','Un catalizador modifica el valor de ΔH.'];
+add('b','Tribunal de afirmaciones','Marca verdadero o falso. Corrige las falsas y justifica la verdadera.',['b6v1','b6t1','b6v2','b6t2','b6v3','b6t3'],()=>assertions.map((s,i)=>'<fieldset class="round"><legend>Afirmación '+(i+1)+'</legend><p>'+s+'</p>'+label('b6v'+(i+1),'Decisión '+(i+1),'select',['Verdadero','Falso'])+openText('b6t'+(i+1),'Corrección o justificación '+(i+1))+'</fieldset>').join('')+check('b6'),()=>verify({b6v1:'Falso',b6v2:'Verdadero',b6v3:'Falso'}));
+add('b','Tercer candado','Una reacción produce 80 mL de gas en 20 s. Calcula la rapidez media. Su valor numérico es el tercer dígito.',['b7proc','b7num','b7unit','b7d'],()=>speed('b7',80,20),()=>verify({b7num:4,b7unit:'mL/s',b7d:4}));
+add('b','El error del equipo anterior','En otro perfil, los reactivos están en 30 kJ/mol, los productos en 70 kJ/mol y el máximo en 90 kJ/mol. Un equipo afirma «ΔH = −40 kJ/mol y se libera energía». Corrige el cálculo, interpreta el signo y calcula Ea.',['b8proc','b8dh','b8sel','b8ea'],()=>openText('b8proc','Proceso obligatorio')+'<div class="fields">'+label('b8dh','ΔH (kJ/mol)','number')+label('b8sel','Interpretación','select',['Libera energía','Absorbe energía'])+label('b8ea','Ea (kJ/mol)','number')+'</div>'+check('b8'),()=>verify({b8dh:40,b8sel:'Absorbe energía',b8ea:60}));
+add('b','Cuarto candado','Dos ensayos producen la misma cantidad de gas. El lento tarda 90 s y el rápido, 30 s. Divide ambos tiempos en ese orden y explica qué indica el cociente.',['b9proc','b9d'],()=>openText('b9proc','Cálculo y significado')+label('b9d','Cuarto dígito','number')+check('b9'),()=>equal('b9d',3));
+const dialogue=['b10r1','b10c1','b10r2','b10c2'];
+add('b','La llave es explicar','Escribe cuatro intervenciones entre Reactivos y Catalizador para explicar la barrera de energía y por qué ΔH se mantiene. Ingresa la clave en el orden de los retos 3, 5, 7 y 9.',['b10code',...dialogue],()=>label('b10code','Clave de cuatro dígitos')+check('b10','Abrir candados')+dialogue.map((id,i)=>openText(id,(i+1)+'. '+(i%2?'Catalizador':'Reactivos'))).join(''),()=>equal('b10code','6243'));
+
+const families=['Alcano','Alqueno','Alquino','Alcohol','Ácido carboxílico'];
+const bank=[
+ ['Alcano','Enlaces carbono-carbono simples','Etano · CH₃–CH₃'],
+ ['Alqueno','Enlace C=C','Eteno · CH₂=CH₂'],
+ ['Alquino','Enlace C≡C','Etino · CH≡CH'],
+ ['Alcohol','Grupo –OH unido a C saturado','Etanol · CH₃–CH₂–OH'],
+ ['Ácido carboxílico','Grupo –COOH','Ácido etanoico · CH₃–COOH']
+];
+const formulas=['CH₃–CH₂–CH₃','CH₂=CH–CH₃','CH₃–CH₂–OH','CH₃–COOH','CH≡CH'];
+const matchIds=formulas.map((_,i)=>'c1m'+i);
+add('c','Une las parejas','Relaciona cada molécula con su familia. Usa el banco de estructuras cuando lo necesites.',matchIds,()=>matchIds.map((id,i)=>label(id,formulas[i],'select',families)).join('')+check('c1'),()=>verify(Object.fromEntries(matchIds.map((id,i)=>[id,[families[0],families[1],families[3],families[4],families[2]][i]]))));
+add('c','Encuentra a la intrusa','Un hidrocarburo contiene solo carbono e hidrógeno. Selecciona la molécula que queda fuera del grupo y justifica identificando los elementos.',['c2sel','c2text'],()=>label('c2sel','Molécula','select',['CH₄','CH₃–CH₃','CH₃–CH₂–OH'])+openText('c2text','Justificación')+check('c2'),()=>equal('c2sel','CH₃–CH₂–OH'));
+add('c','Detective de átomos','Cuenta los átomos de CH₃–CH₂–OH. Escribe la fórmula molecular y muestra cómo sumaste C, H y O.',['c3text','c3fm'],()=>openText('c3text','Conteo de átomos')+label('c3fm','Fórmula molecular (puedes usar números normales)')+check('c3'),()=>equal('c3fm','C₂H₆O'));
+const roundFamilies=['Alqueno','Alcohol','Ácido carboxílico'];
+const roundFields=['Nombre','Fórmula semidesarrollada','Pista estructural'];
+const roundIds=roundFamilies.flatMap((_,i)=>roundFields.map((__,j)=>'c4r'+i+'f'+j));
+function stopGame(){
+ return '<p class="callout">Cada ronda dura dos minutos. Cuando termine, comparen con otro equipo. Marquen una casilla por cada respuesta válida. El máximo es 9 puntos.</p>'+
+ roundFamilies.map((family,i)=>'<fieldset class="round"><legend>Ronda '+(i+1)+' · '+family+'</legend><div class="flex"><button class="small-button" data-clock="'+i+'">Iniciar ronda</button><span class="clock" data-clock-display="'+i+'">2:00</span></div><div class="fields">'+
+ roundFields.map((title,j)=>{
+  const id='c4r'+i+'f'+j;
+  return '<div>'+label(id,family+' · '+title)+'<label class="checkrow"><input type="checkbox" data-field="'+id+'ok" '+(get(id+'ok')==='sí'?'checked':'')+'> Respuesta válida <span class="skip">'+esc(family+' '+title)+'</span></label></div>';
+ }).join('')+'</div></fieldset>').join('')+'<p><strong>Revisión entre equipos: <span id="stop-score"></span>/9</strong></p>'+openText('c4cor','Una corrección que hicimos');
+}
+add('c','Tres rondas, tres familias','Escribe un nombre, una fórmula semidesarrollada y una pista que demuestre la familia.',roundIds,stopGame);
+add('c','Repara la molécula','Una estudiante dibuja H₃C=CH₃ y la llama eteno. Cuenta los enlaces de cada carbono y explica por qué esa estructura no es válida. Escribe la estructura corregida.',['c5text','c5fm'],()=>openText('c5text','Conteo y explicación')+label('c5fm','Estructura corregida')+check('c5'),()=>equal('c5fm','CH₂=CH₂'));
+add('c','La tarjeta misteriosa','Tiene dos carbonos, seis hidrógenos, un oxígeno y un grupo –OH unido a un carbono saturado. Registra su fórmula semidesarrollada, nombre y familia.',['c6fm','c6name','c6fam'],()=>'<div class="fields">'+label('c6fm','Fórmula semidesarrollada')+label('c6name','Nombre')+label('c6fam','Familia','select',families)+'</div>'+check('c6'),()=>verify({c6fm:'CH₃–CH₂–OH',c6name:'Etanol',c6fam:'Alcohol'}));
+add('c','Dos modelos, una fórmula','Observa CH₃–CH₂–OH y CH₃–O–CH₃. Cuenta los átomos, compara la fórmula molecular y la conexión de los átomos. Explica por qué la segunda estructura no corresponde a un alcohol.',['c7text'],()=>openText('c7text'));
+add('c','Del nombre a la estructura','El propano es un alcano de tres carbonos en cadena. Escribe su fórmula semidesarrollada, el conteo de hidrógenos y su fórmula molecular.',['c8f','c8h','c8fm'],()=>'<div class="fields">'+label('c8f','Fórmula semidesarrollada')+label('c8h','Número de hidrógenos','number')+label('c8fm','Fórmula molecular')+'</div>'+check('c8'),()=>verify({c8f:'CH₃–CH₂–CH₃',c8h:8,c8fm:'C₃H₈'}));
+add('c','Crea una carta para el juego','Elige una molécula del banco. Inventa tres pistas científicas y compártelas con una compañera para que adivine. Usa pistas sobre átomos y enlaces.',['c9p1','c9p2','c9p3','c9answer'],()=>'<div class="fields">'+[1,2,3].map(i=>label('c9p'+i,'Pista '+i)).join('')+'</div>'+label('c9answer','Respuesta de mi compañera'));
+add('c','Ticket de salida individual','¿Basta con que una molécula tenga oxígeno para que sea alcohol? Usa un ejemplo y un contraejemplo.',['c10text'],()=>openText('c10text'));
+const statuses={pending:'Pendiente',partial:'En curso',done:'Completado'};
+const generalChecks={
+ a3:'Piensa cuál muestra tiene mayor superficie expuesta al agua.',
+ a4:'Compara cada punto con el tiempo registrado en la tabla.',
+ a6:'Revisa la división de volumen entre tiempo y la unidad.',
+ b1:'Revisa los niveles inicial y final, y compara los dos máximos.',
+ b2:'Resta la energía de los reactivos a la de los productos y revisa el signo.',
+ b3:'Primero halla la diferencia entre el máximo de A y los reactivos. Luego divide entre 10.',
+ b4:'Busca la ruta con el máximo más bajo.',
+ b5:'Usa el máximo de B y la energía de los reactivos antes de dividir entre 10.',
+ b6:'Compara los niveles inicial y final de las dos rutas y revisa ΔH.',
+ b7:'Divide el volumen por el tiempo. Revisa la unidad y el tercer dígito.',
+ b8:'Distingue el nivel de productos del máximo del perfil.',
+ b9:'Divide el tiempo del ensayo lento entre el del rápido.',
+ b10:'Verifica los dígitos en el orden de los retos 3, 5, 7 y 9.',
+ c1:'Revisa los enlaces C–C y los grupos característicos del banco.',
+ c2:'Busca la molécula que contiene un elemento adicional.',
+ c3:'Incluye el hidrógeno del grupo –OH.',
+ c5:'Cada carbono debe completar cuatro enlaces, contando el enlace doble como dos.',
+ c6:'Compara los átomos y el grupo –OH con el banco. Usa guiones entre grupos en la fórmula.',
+ c8:'Recuerda que cada carbono completa cuatro enlaces. Usa guiones entre grupos en la fórmula.'
+};
+function taskStatus(task){
+ if(task.id==='a1')return state.found.length===6?'done':state.found.length?'partial':'pending';
+ const parts=task.ids.map(id=>filled(id)||(task.id==='a9'&&Boolean(state.sketches[id]?.length)));
+ return parts.every(Boolean)?'done':parts.some(Boolean)?'partial':'pending';
+}
+function tally(section){return config[section].filter(task=>taskStatus(task)==='done').length;}
+function meter(section){return '<label><strong data-count="'+section+'">'+tally(section)+' / 10 retos completados</strong><progress data-meter="'+section+'" max="10" value="'+tally(section)+'" aria-label="Progreso de '+titles[section][0]+'"></progress></label>';}
+function stopScore(){return roundIds.filter(id=>filled(id)&&get(id+'ok')==='sí').length;}
+function updateProgress(){
+ for(const section of Object.keys(config)){
+  const count=app.querySelector('[data-count="'+section+'"]');
+  if(count){count.textContent=tally(section)+' / 10 retos completados';app.querySelector('[data-meter="'+section+'"]').value=tally(section);}
+ }
+ app.querySelectorAll('[data-task-status]').forEach(el=>{
+  const task=config[view]?.find(t=>t.id===el.dataset.taskStatus);
+  if(task){const s=taskStatus(task);el.textContent=statuses[s];el.classList.toggle('yes',s==='done');}
+ });
+ const stop=document.querySelector('#stop-score');if(stop)stop.textContent=stopScore();
+}
+function identity(){return '<div class="fields">'+label('name',fieldLabels.name)+label('course',fieldLabels.course)+label('date',fieldLabels.date,'date')+'</div>';}
+const tileArt = {
+ a: `<svg class="tile-art" viewBox="0 0 124 94" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+ <rect width="124" height="94" rx="14" fill="#e2f4f0"/>
+ <path d="M11 79h102" stroke="#adcec9" stroke-width="2" stroke-linecap="round"/>
+ <path d="M19 31h40m-36 0 5 44h23l5-44" fill="#fff" stroke="#164d56" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M25 51q6-4 14 0t15 0l-3 23H28Z" fill="#8bdccf"/>
+ <circle cx="38" cy="66" r="5" fill="#f2b84b" stroke="#9f6318" stroke-width="1.4"/>
+ <g fill="none" stroke="#0f6b78" stroke-width="1.8"><circle cx="35" cy="56" r="2"/><circle cx="43" cy="45" r="2.5"/><circle cx="36" cy="39" r="1.6"/></g>
+ <path d="M84 17h12m-6 0v9m12 5 5-5" fill="none" stroke="#164d56" stroke-width="3" stroke-linecap="round"/>
+ <circle cx="90" cy="50" r="22" fill="#fff" stroke="#164d56" stroke-width="3"/>
+ <path d="M90 35v3m0 24v3m-15-15h3m24 0h3" stroke="#9ebcbd" stroke-width="2.3" stroke-linecap="round"/>
+ <path d="M90 50l9-8" stroke="#aa621a" stroke-width="3" stroke-linecap="round"/><circle cx="90" cy="50" r="2.8" fill="#164d56"/>
+</svg>`,
+ b: `<svg class="tile-art" viewBox="0 0 124 94" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+ <rect width="124" height="94" rx="14" fill="#e9eef9"/>
+ <path d="M11 79h102" stroke="#bdc8df" stroke-width="2" stroke-linecap="round"/>
+ <path d="M28 19h23m-18 0v23l-14 24q-5 9 5 9h32q10 0 5-9L47 42V19" fill="#fff" stroke="#334d78" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+ <path d="M25 58q7-3 14 0t15 0l6 11q2 4-5 4H25q-7 0-5-4Z" fill="#98d9d6"/>
+ <g fill="#377a89"><circle cx="36" cy="64" r="2"/><circle cx="45" cy="68" r="2.6"/><circle cx="42" cy="53" r="2"/></g>
+ <path d="M77 48V36a13 13 0 0 1 26 0v12" fill="none" stroke="#334d78" stroke-width="4.4" stroke-linecap="round"/>
+ <rect x="69" y="45" width="42" height="31" rx="7" fill="#f2b84b" stroke="#795823" stroke-width="2.4"/>
+ <path d="M90 56a4 4 0 0 0-2 7l-1 6h6l-1-6a4 4 0 0 0-2-7Z" fill="#4b391a"/>
+ <path d="M61 28h7m-4-4v8m41-15h7m-4-4v8" stroke="#667da9" stroke-width="1.9" stroke-linecap="round"/>
+</svg>`,
+ c: `<svg class="tile-art" viewBox="0 0 124 94" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+ <rect width="124" height="94" rx="14" fill="#f1eafb"/>
+ <path d="M34 30l29 10m-29-10L21 13m13 17L15 44m19-14l3 23m26-13 11-21m-11 21 9 24m-9-24 25 1m0 0 20-9" stroke="#695684" stroke-width="2.7" stroke-linecap="round"/>
+ <g fill="#fff" stroke="#987faf" stroke-width="1.4"><circle cx="21" cy="13" r="4.5"/><circle cx="15" cy="44" r="4.5"/><circle cx="37" cy="53" r="4.5"/><circle cx="74" cy="19" r="4.5"/><circle cx="72" cy="64" r="4.5"/><circle cx="108" cy="32" r="4.5"/></g>
+ <g fill="#70568b"><circle cx="34" cy="30" r="8.5"/><circle cx="63" cy="40" r="8.5"/></g><circle cx="88" cy="41" r="8" fill="#b14f5d"/>
+ <rect x="23" y="70" width="78" height="16" rx="8" fill="#fff" stroke="#d2bfe5"/>
+ <text x="62" y="81.1" font-family="system-ui, sans-serif" font-weight="700" font-size="10" text-anchor="middle" fill="#4e3862">CH₃–CH₂–OH</text>
+</svg>`
+};
+function home(){
+ return '<section class="card intro"><h2>Elige tu actividad</h2><p>Las tres actividades se pueden hacer por separado y en cualquier orden. Cada una dura 50 minutos. Usa <strong>Mis resultados</strong> para ver, guardar o descargar tu trabajo.</p>'+identity()+'</section>'+
+ '<div class="tiles">'+Object.entries(titles).map(([id,info],i)=>'<section class="card"><div class="tile-heading"><div><p class="kicker">Actividad '+(i+1)+'</p><h3>'+info[0]+'</h3></div>'+tileArt[id]+'</div><p class="muted">'+info[1]+'</p>'+meter(id)+'<button class="primary" data-view="'+id+'" aria-label="Abrir '+info[0]+'">'+(tally(id)?'Continuar':'Empezar')+'</button></section>').join('')+'</div>'+
+ '<details class="card" style="margin-top:1rem"><summary>Indicaciones para el profesor acompañante</summary><p>Abra la actividad asignada y pida que cada estudiante registre su nombre, curso y fecha. Reserve cinco minutos para organizar los equipos y cinco para compartir conclusiones y descargar las respuestas.</p><ul><li><strong>Detectives.</strong> 12 min para los retos 1–3, 18 para los retos 4–6 y 10 para los retos 7–10.</li><li><strong>Escape.</strong> 15 min para los retos 1–3, 15 para los retos 4–7 y 10 para los retos 8–10.</li><li><strong>Orgánica.</strong> 12 min para los retos 1–3, 10 para el STOP y su revisión, 8 para los retos 5–6 y 10 para los retos 7–10.</li></ul><p>Revise las justificaciones y procedimientos en los resultados. Las comprobaciones en pantalla cubren datos, elecciones y fórmulas. Los PDF originales contienen los solucionarios.</p></details>';
+}
+const supports={
+ a:'A mayor temperatura suele aumentar la energía cinética media de las partículas y la cantidad de colisiones eficaces por segundo. Para comparar un factor, mantén iguales los demás.',
+ b:'Ea = energía del máximo − energía de los reactivos. ΔH = energía de los productos − energía de los reactivos. Un ΔH negativo indica liberación de energía y uno positivo indica absorción. El catalizador ofrece una ruta de menor Ea y mantiene ΔH.',
+ c:'En estas moléculas neutras, el carbono completa cuatro enlaces, el hidrógeno uno y el oxígeno dos. Los enlaces dobles cuentan como dos y los triples como tres.'
+};
+function activity(section){
+ const [name,subtitle,mission]=titles[section];
+ const familyBank=section==='c'?'<details><summary>Banco de estructuras</summary><div class="table-wrap"><table><thead><tr><th scope="col">Familia</th><th scope="col">Pista</th><th scope="col">Ejemplo</th></tr></thead><tbody>'+bank.map(row=>'<tr>'+row.map((x,i)=>i===0?'<th scope="row">'+x+'</th>':'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div></details>':'';
+ return '<section class="card intro"><p class="kicker">'+subtitle+'</p><h1 class="view-title">'+name+'</h1><p>'+mission+'</p><details><summary>Tarjeta de apoyo</summary><p class="callout">'+supports[section]+'</p></details>'+familyBank+meter(section)+'</section>'+
+ config[section].map((t,i)=>'<section class="card" id="task-'+t.id+'"><div class="task-title"><span class="num" aria-hidden="true">'+(i+1)+'</span><h3>'+t.name+'</h3><span class="done" data-task-status="'+t.id+'"></span></div><p>'+t.prompt+'</p>'+t.body()+'</section>').join('')+
+ '<div class="flex split"><button data-view="home">Volver al menú de actividades</button><button class="primary" data-view="results">Ver mis resultados</button></div>';
+}
+const optFields={c4:[...roundIds.map(id=>id+'ok'),'c4cor']};
+function answerRows(task){
+ if(task.id==='a1')return [['Palabras encontradas',state.found.join(', ')]];
+ const rows=[...task.ids,...(optFields[task.id]||[])].filter(id=>filled(id)).map(id=>[fieldLabels[id]||id,get(id)]);
+ if(task.id==='c4')rows.push(['Revisión entre equipos',stopScore()+'/9']);
+ return rows;
+}
+let reportScope='all';
+function resultSections(){return reportScope==='all'?Object.keys(config):[reportScope];}
+function report(){
+ return '<section class="card intro no-print"><p class="kicker">Registro de trabajo</p><h1 class="view-title">Mis resultados</h1><p>Descarga un informe para entregar o un respaldo para continuar en otro dispositivo. El respaldo incluye las tres actividades.</p>'+identity()+
+ '<label class="field">Actividad para el informe<select id="report-scope"><option value="all">Las tres actividades</option>'+Object.entries(titles).map(([id,t])=>'<option value="'+id+'" '+(reportScope===id?'selected':'')+'>'+t[0]+'</option>').join('')+'</select></label>'+
+ '<div class="flex"><button class="primary" data-action="download">Descargar informe HTML</button><button data-action="print">Imprimir / Guardar PDF</button><button data-action="backup">Guardar respaldo</button><button data-action="import">Cargar respaldo</button></div></section>'+
+ '<article id="report" class="card">'+reportContents()+'</article>';
+}
+function reportContents(){
+ let heading='<p class="kicker">Colegio Santa María · Química 11° · Mónica Pérez</p><h2>Informe de resultados</h2><p>'+[fieldLabels.name,fieldLabels.course,fieldLabels.date].map((l,i)=>'<strong>'+l+'</strong> · '+esc(get(['name','course','date'][i])||'Sin registrar')).join(' &nbsp; | &nbsp; ')+'</p>';
+ return heading+resultSections().map(section=>{
+  const tasks=config[section];
+  return '<section class="result-section"><h3>'+titles[section][0]+'</h3><p>Retos completados: '+tally(section)+' / 10. El avance indica respuestas registradas.</p>'+
+  tasks.map((task,i)=>{
+   const rows=answerRows(task).filter(([,v])=>v);
+   const validation=task.validate&&taskStatus(task)!=='pending'?(task.validate()?'Comprobación: coincide.':'Comprobación: por revisar.'):'';
+   return '<section class="result-item"><h3>'+(i+1)+'. '+task.name+' · '+statuses[taskStatus(task)]+'</h3>'+
+   (rows.length?rows.map(([l,v])=>'<p class="result-answer"><strong>'+esc(l)+'</strong> · '+esc(v)+'</p>').join(''):'<p class="muted">Sin respuesta escrita.</p>')+
+   (task.id==='a4'&&taskStatus(task)!=='pending'?graphSvg():'')+
+   (task.id==='a9'?'<div class="report-comic">'+scenes.filter(id=>state.sketches[id]?.length).map(id=>'<div><strong>'+sceneNames[scenes.indexOf(id)]+'</strong>'+sketch(id)+'</div>').join('')+'</div>':'')+
+   (validation?'<p class="muted">'+validation+'</p>':'')+'</section>';
+  }).join('')+'</section>';
+ }).join('');
+}
+function render(next,focus=true){
+ view=next;startCell=null;
+ cover.hidden=view!=='home';
+ document.title=view==='home'?'Actividades de acompañamiento | Química 11°':(titles[view]?.[0]||'Mis resultados')+' | Química 11°';
+ document.querySelectorAll('nav button').forEach(btn=>{
+  if(btn.dataset.view===view)btn.setAttribute('aria-current','page');else btn.removeAttribute('aria-current');
+ });
+ app.innerHTML=view==='home'?home():view==='results'?report():activity(view);
+ paintWords();updateProgress();updateClocks();
+ if(view==='a')bindDrawing();
+ if(focus){app.focus({preventScroll:true});window.scrollTo(0,0);}
+}
+function respond(id,text,type=''){
+ const el=document.querySelector('#feedback-'+id);if(el){el.textContent=text;el.dataset.type=type;}
+}
+function checkTask(id){
+ const task=config[id[0]].find(t=>t.id===id);
+ const valid=task.validate();
+ const partialOpen=taskStatus(task)!=='done'&&id!=='b10';
+ if(valid){
+  const message=id==='b10'?(taskStatus(task)==='done'?'¡Candados abiertos! Tu diálogo quedó registrado.':'¡Candados abiertos! Completa el diálogo para terminar.'):'¡Coincide!'+(partialOpen?' Revisa si falta registrar el procedimiento o la justificación.':'');
+  respond(id,message,'ok');
+ }else respond(id,generalChecks[id],'retry');
+}
+function bindDrawing(){
+ app.querySelectorAll('[data-draw]').forEach(svg=>{
+  const id=svg.dataset.draw;
+  let points=null,pointer=null,stroke=null;
+  function position(event){
+   const point=svg.createSVGPoint();point.x=event.clientX;point.y=event.clientY;
+   const p=point.matrixTransform(svg.getScreenCTM().inverse());
+   return [Math.round(Math.max(0,Math.min(240,p.x))*10)/10,Math.round(Math.max(0,Math.min(130,p.y))*10)/10];
+  }
+  function move(event){
+   if(event.pointerId!==pointer||!points||points.length>=700)return;
+   const p=position(event);
+   if(points[points.length-1].join(',')===p.join(','))return;
+   points.push(p);stroke.setAttribute('points',points.map(pair=>pair.join(',')).join(' '));
+  }
+  function finish(event){
+   if(event.pointerId!==pointer||!points)return;
+   if(event.type==='pointerup')move(event);
+   if(points.length===1){
+    const [x,y]=points[0];points.push([x===240?239.9:x+.1,y]);
+    stroke.setAttribute('points',points.map(pair=>pair.join(',')).join(' '));
+   }
+   (state.sketches[id]??=[]).push(points);
+   points=null;pointer=null;stroke=null;save();updateProgress();
+  }
+  svg.addEventListener('pointerdown',event=>{
+   if(pointer!==null||event.button!==0||state.sketches[id]?.length>=80)return;
+   event.preventDefault();pointer=event.pointerId;points=[position(event)];svg.setPointerCapture(pointer);
+   stroke=document.createElementNS('http://www.w3.org/2000/svg','polyline');
+   stroke.setAttribute('fill','none');stroke.setAttribute('stroke','#0f6b78');stroke.setAttribute('stroke-width','3');stroke.setAttribute('stroke-linejoin','round');stroke.setAttribute('stroke-linecap','round');svg.append(stroke);
+  });
+  svg.addEventListener('pointermove',move);svg.addEventListener('pointerup',finish);
+  svg.addEventListener('pointercancel',finish);svg.addEventListener('lostpointercapture',finish);
+ });
+}
+function updateClocks(){
+ const now=Date.now();
+ Object.entries(clocks).forEach(([i,end])=>{
+  const left=Math.max(0,Math.ceil((end-now)/1000));
+  const display=app.querySelector('[data-clock-display="'+i+'"]');
+  const button=app.querySelector('[data-clock="'+i+'"]');
+  if(display)display.textContent=left?Math.floor(left/60)+':'+String(left%60).padStart(2,'0'):'¡STOP!';
+  if(button){button.disabled=left>0;button.textContent=left?'Ronda en curso':'Repetir ronda';}
+ });
+ if(!Object.values(clocks).some(end=>end>now)){clearInterval(clockId);clockId=null;}
+}
+function dateNow(){
+ const date=new Date();
+ return [date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-');
+}
+function cleanState(raw){
+ if(!raw||typeof raw!=='object'||!raw.fields||!Array.isArray(raw.found)||!raw.sketches)throw Error('Formato incorrecto');
+ const fields={};
+ for(const id of Object.keys(fieldLabels)){
+  if(typeof raw.fields[id]==='string')fields[id]=raw.fields[id].slice(0,3000);
+ }
+ for(const id of roundIds)if(raw.fields[id+'ok']==='sí')fields[id+'ok']='sí';
+ const sketches={};
+ for(const id of scenes){
+  if(!Array.isArray(raw.sketches[id]))continue;
+  sketches[id]=raw.sketches[id].slice(0,80).filter(Array.isArray).map(line=>line.slice(0,700).filter(p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)).map(([x,y])=>[Math.max(0,Math.min(240,x)),Math.max(0,Math.min(130,y))])).filter(line=>line.length>1);
+ }
+ return {fields,found:[...new Set(raw.found.filter(w=>typeof w==='string'&&Object.prototype.hasOwnProperty.call(words,w)))],sketches};
+}
+function download(content,type,filename){
+ const url=URL.createObjectURL(new Blob([content],{type}));
+ const link=document.createElement('a');link.href=url;link.download=filename;
+ document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+}
+function filename(prefix,ext){
+ return prefix+'_'+(norm(get('name')).replace(/[^a-z0-9_-]/g,'').slice(0,40)||'Quimica_11')+'.'+ext;
+}
+const importFile=document.querySelector('#import-file');
+importFile.addEventListener('change',async ()=>{
+ const file=importFile.files[0];if(!file)return;
+ try{
+  if(file.size>8_000_000)throw Error('Archivo demasiado grande');
+  const raw=JSON.parse(await file.text());
+  if(raw.format!=='quimica11-repaso-v1')throw Error('Formato incorrecto');
+  const next=cleanState(raw.data);
+  if(window.confirm('¿Quieres cargar este respaldo y reemplazar las respuestas abiertas en este navegador?')){
+   state=next;save();render('results',false);say('Respaldo cargado.');
+  }
+ }catch{say('No se pudo cargar. Selecciona un respaldo JSON creado en esta actividad.');}
+ importFile.value='';
+});
+document.addEventListener('click',event=>{
+ const el=event.target.closest('[data-view],[data-cell],[data-check],[data-action],[data-point],[data-clock],[data-undo]');
+ if(!el)return;
+ const d=el.dataset;
+ if(d.view){
+  if(d.view==='results')reportScope=titles[view]?view:'all';
+  render(d.view);return;
+ }
+ if(d.cell!==undefined){setCellFocus(Number(d.cell));chooseCell(Number(d.cell));return;}
+ if(d.check){checkTask(d.check);return;}
+ if(d.point){
+  const sel=app.querySelector('[data-field="'+d.point+'"]');sel.value=d.time;
+  sel.dispatchEvent(new Event('input',{bubbles:true}));return;
+ }
+ if(d.undo){
+  state.sketches[d.undo]?.pop();
+  app.querySelector('[data-draw="'+d.undo+'"]').innerHTML=linesFor(d.undo);save();updateProgress();return;
+ }
+ if(d.clock!==undefined){
+  clocks[d.clock]=Date.now()+120000;updateClocks();
+  if(!clockId)clockId=setInterval(updateClocks,250);return;
+ }
+ if(d.action==='zoom-words'){
+  enlargedGrid=!enlargedGrid;
+  const scroll=document.querySelector('#word-scroll');
+  scroll.classList.toggle('large',enlargedGrid);
+  if(!enlargedGrid)scroll.scrollLeft=0;
+  el.setAttribute('aria-pressed',String(enlargedGrid));
+  el.textContent=enlargedGrid?'Ajustar cuadrícula':'Ampliar cuadrícula';
+ }
+ if(d.action==='cancel-word'){startCell=null;paintWords();respond('a1','Selección cancelada.');}
+ if(d.action==='print')window.print();
+ if(d.action==='import')importFile.click();
+ if(d.action==='backup')download(JSON.stringify({format:'quimica11-repaso-v1',data:state},null,2),'application/json;charset=utf-8',filename('Respaldo','json'));
+ if(d.action==='download'){
+  const stylesheet=document.querySelector('style').textContent;
+  const page='<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Informe de Química 11°</title><style>'+stylesheet+'</style><body><main class="wrap"><article class="card">'+reportContents()+'</article></main><\/body><\/html>';
+  download(page,'text/html;charset=utf-8',filename('Resultados','html'));
+ }
+});
+function setCellFocus(index){
+ focusedCell=index;
+ app.querySelectorAll('[data-cell]').forEach(cell=>cell.tabIndex=Number(cell.dataset.cell)===index?0:-1);
+}
+app.addEventListener('keydown',event=>{
+ const cell=event.target.closest('[data-cell]');if(!cell)return;
+ const index=Number(cell.dataset.cell);
+ const next={ArrowUp:index-14,ArrowDown:index+14,ArrowLeft:index%14?index-1:index,ArrowRight:index%14<13?index+1:index}[event.key];
+ if(next===undefined)return;
+ event.preventDefault();
+ if(next<0||next>=196)return;
+ setCellFocus(next);app.querySelector('[data-cell="'+next+'"]').focus();
+});
+app.addEventListener('input',event=>{
+ const el=event.target,id=el.dataset.field;if(!id)return;
+ const value=el.type==='checkbox'?(el.checked?'sí':''):el.value;
+ if(value)state.fields[id]=value;else delete state.fields[id];
+ save();updateProgress();
+ if(graphIds.includes(id))document.querySelector('#graph').innerHTML=graphSvg(true);
+ const mainId=id.match(/^[abc]\d+/)?.[0];
+ if(mainId)respond(mainId,'');
+ if(view==='results')document.querySelector('#report').innerHTML=reportContents();
+});
+app.addEventListener('change',event=>{
+ if(event.target.id==='report-scope'){reportScope=event.target.value;document.querySelector('#report').innerHTML=reportContents();}
+});
+for(const tasks of Object.values(config))for(const task of tasks)task.body();
+try{const stored=localStorage.getItem(key);if(stored)state=cleanState(JSON.parse(stored));}catch{}
+if(!filled('date'))state.fields.date=dateNow();
+render('home',false);save();
+</script>
+</body>
+</html>
